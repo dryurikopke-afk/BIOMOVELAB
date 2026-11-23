@@ -449,194 +449,6 @@ textarea.field-input{resize:vertical;min-height:80px;line-height:1.5}
 ::-webkit-scrollbar-thumb:hover{background:rgba(197,160,80,0.35)}
 </style>
 <style>
-/* ===== BiomeK — integrado ao BioMoveLab ===== */
-#view-biomek {
-  --bk-bg:#08090E; --bk-bg2:#0D1020; --bk-panel:rgba(13,21,30,.80); --bk-panel-solid:#0D1526; --bk-raise:#111828;
-  --bk-line:#1C2A45; --bk-line2:#27395C; --bk-ink:#E6EEFA; --bk-muted:#7D8DAA; --bk-dim:#4A5A78;
-  --bk-cyan:var(--accent); --bk-cyan2:#9A7828; --bk-cyan-glow:rgba(197,160,80,.35);
-  --bk-left:#FF4D6D; --bk-right:#2BF5A6;
-  --bk-warn:#FFB547; --bk-warn-bg:rgba(255,181,71,.12); --bk-crit:#FF5C5C; --bk-crit-bg:rgba(255,92,92,.13);
-  --bk-info:var(--accent); --bk-info-bg:rgba(197,160,80,.10);
-  --bk-display:"Chakra Petch","Segoe UI",system-ui,sans-serif;
-  --bk-sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --bk-mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Consolas,monospace;
-  color-scheme:dark;
-  background:#08090E;
-  color:#E6EEFA;
-  font-family:var(--bk-sans);
-  font-size:14px;
-  line-height:1.5;
-}
-#view-biomek *{box-sizing:border-box}
-#view-biomek [hidden]{display:none!important}
-#view-biomek .bk-app{position:relative;z-index:1;max-width:1440px;margin:0 auto;display:flex;flex-direction:column;gap:18px;padding:20px 24px 40px}
-#view-biomek .bk-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;padding-bottom:14px;border-bottom:1px solid var(--bk-line)}
-#view-biomek .bk-brand{display:flex;align-items:center;gap:14px}
-#view-biomek .bk-brand svg{width:46px;height:46px;flex:none;filter:drop-shadow(0 0 12px rgba(197,160,80,.35))}
-#view-biomek .bk-word{font-family:var(--bk-display);font-weight:700;font-size:30px;line-height:1;letter-spacing:.02em;margin:0;color:var(--bk-ink)}
-#view-biomek .bk-word b{color:var(--bk-cyan);font-weight:700;text-shadow:0 0 18px var(--bk-cyan-glow)}
-#view-biomek .bk-tagline{margin:4px 0 0;font-family:var(--bk-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--bk-muted)}
-#view-biomek .bk-chips{display:flex;flex-wrap:wrap;gap:8px}
-#view-biomek .bk-chip{display:inline-flex;align-items:center;gap:8px;font-family:var(--bk-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding:7px 11px;border:1px solid var(--bk-line2);border-radius:4px;background:var(--bk-panel);color:var(--bk-muted)}
-#view-biomek .bk-chip i{width:7px;height:7px;border-radius:50%;background:var(--bk-dim);display:block}
-#view-biomek .bk-chip[data-s="ready"]{color:var(--bk-right);border-color:rgba(43,245,166,.35)}
-#view-biomek .bk-chip[data-s="ready"] i{background:var(--bk-right);box-shadow:0 0 8px var(--bk-right)}
-#view-biomek .bk-chip[data-s="loading"]{color:var(--bk-warn)}
-#view-biomek .bk-chip[data-s="loading"] i{background:var(--bk-warn);animation:bk-blink .9s infinite alternate}
-#view-biomek .bk-chip[data-s="error"]{color:var(--bk-crit);border-color:rgba(255,92,92,.4)}
-#view-biomek .bk-chip[data-s="error"] i{background:var(--bk-crit)}
-@keyframes bk-blink{to{opacity:.25}}
-#view-biomek .bk-work{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:18px;align-items:start}
-@media (max-width:1020px){#view-biomek .bk-work{grid-template-columns:minmax(0,1fr)}}
-#view-biomek .bk-card{background:var(--bk-panel);border:1px solid var(--bk-line);border-radius:8px;backdrop-filter:blur(10px)}
-#view-biomek .bk-stage{position:relative;background:#03060C;border:1px solid var(--bk-line2);border-radius:8px;overflow:hidden;display:flex;justify-content:center;align-items:center;min-height:220px;box-shadow:0 0 0 1px rgba(197,160,80,.04),0 24px 60px -30px rgba(197,160,80,.25)}
-#view-biomek #bk-view{display:block;max-width:100%;height:auto}
-#view-biomek .bk-corner{position:absolute;width:22px;height:22px;border-color:var(--bk-cyan);border-style:solid;opacity:.85;pointer-events:none}
-#view-biomek .bk-corner.tl{top:8px;left:8px;border-width:2px 0 0 2px}
-#view-biomek .bk-corner.tr{top:8px;right:8px;border-width:2px 2px 0 0}
-#view-biomek .bk-corner.bl{bottom:8px;left:8px;border-width:0 0 2px 2px}
-#view-biomek .bk-corner.br{bottom:8px;right:8px;border-width:0 2px 2px 0}
-#view-biomek .bk-hud{position:absolute;top:14px;right:40px;display:flex;gap:14px;font-family:var(--bk-mono);font-size:10.5px;letter-spacing:.1em;color:rgba(230,238,250,.75);text-transform:uppercase;pointer-events:none}
-#view-biomek .bk-hud b{color:var(--bk-cyan);font-weight:500}
-#view-biomek .bk-tag{position:absolute;top:14px;left:40px;font-family:var(--bk-mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--bk-cyan);pointer-events:none;max-width:45%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#view-biomek .bk-tag::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--bk-left);margin-right:8px;box-shadow:0 0 8px var(--bk-left);vertical-align:1px}
-#view-biomek .bk-drop{position:absolute;left:18px;bottom:18px;max-width:430px;display:flex;flex-direction:column;gap:12px;padding:16px 18px;border-radius:6px;background:rgba(5,9,17,.86);border:1px solid var(--bk-line2);backdrop-filter:blur(8px)}
-#view-biomek .bk-drop h2{margin:0;font-family:var(--bk-display);font-weight:600;font-size:18px;letter-spacing:.02em;color:var(--bk-ink)}
-#view-biomek .bk-drop p{margin:0;font-size:13px;color:var(--bk-muted)}
-#view-biomek .bk-drop .bk-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-#view-biomek .bk-drop kbd{font-family:var(--bk-mono);font-size:11px;color:var(--bk-muted)}
-#view-biomek .bk-stage.dragging{border-color:var(--bk-cyan);box-shadow:0 0 0 2px var(--bk-cyan-glow)}
-#view-biomek .bk-progress{position:absolute;inset:auto 0 0 0;height:3px;background:rgba(197,160,80,.12)}
-#view-biomek .bk-progress b{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--bk-cyan2),var(--bk-cyan));box-shadow:0 0 12px var(--bk-cyan)}
-#view-biomek .bk-scan{position:absolute;left:0;right:0;top:0;height:30%;pointer-events:none;background:linear-gradient(180deg,transparent,rgba(197,160,80,.10) 85%,rgba(197,160,80,.55) 100%);animation:bk-scan 2.4s linear infinite}
-@keyframes bk-scan{from{transform:translateY(-100%)}to{transform:translateY(340%)}}
-@media (prefers-reduced-motion:reduce){#view-biomek .bk-scan{animation:none;display:none}#view-biomek .bk-chip i{animation:none!important}}
-#view-biomek .bk-transport{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px}
-#view-biomek .bk-transport input[type=range]{flex:1 1 200px;min-width:0;accent-color:var(--bk-cyan)}
-#view-biomek .bk-time{font-family:var(--bk-mono);font-size:12px;color:var(--bk-muted);font-variant-numeric:tabular-nums;min-width:128px;text-align:right}
-#view-biomek button,#view-biomek select{font:inherit;color:inherit}
-#view-biomek .bk-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:36px;padding:0 14px;border-radius:5px;border:1px solid var(--bk-line2);background:var(--bk-raise);cursor:pointer;font-weight:500;white-space:nowrap;transition:border-color .15s,box-shadow .15s;color:var(--bk-ink)}
-#view-biomek .bk-btn:hover{border-color:var(--bk-cyan)}
-#view-biomek .bk-btn.icon{width:36px;padding:0}
-#view-biomek .bk-btn svg{width:15px;height:15px}
-#view-biomek .bk-btn.primary{background:linear-gradient(180deg,#D4A940,#9A7828);color:#0A0800;border-color:transparent;font-family:var(--bk-display);font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:13px;box-shadow:0 0 22px -4px var(--bk-cyan-glow)}
-#view-biomek .bk-btn.primary:hover{box-shadow:0 0 28px -2px var(--bk-cyan-glow)}
-#view-biomek .bk-btn.danger{background:transparent;color:var(--bk-crit);border-color:rgba(255,92,92,.5);font-family:var(--bk-display);font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:13px}
-#view-biomek .bk-btn:disabled{opacity:.4;cursor:not-allowed;box-shadow:none}
-#view-biomek select{height:36px;border-radius:5px;border:1px solid var(--bk-line2);background:var(--bk-raise);padding:0 8px;color:var(--bk-ink)}
-#view-biomek .bk-controls{display:flex;flex-wrap:wrap;gap:14px 18px;align-items:flex-end;margin-top:12px;padding:14px;border:1px solid var(--bk-line);border-radius:8px;background:var(--bk-panel)}
-#view-biomek .bk-field{display:flex;flex-direction:column;gap:6px}
-#view-biomek .bk-field>span,.bk-lbl{font-family:var(--bk-mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--bk-muted)}
-#view-biomek .bk-seg{display:inline-flex;border:1px solid var(--bk-line2);border-radius:5px;overflow:hidden;background:var(--bk-raise)}
-#view-biomek .bk-seg button{border:0;background:transparent;height:34px;padding:0 13px;cursor:pointer;color:var(--bk-muted);font-weight:500}
-#view-biomek .bk-seg button[aria-pressed="true"]{background:rgba(197,160,80,.14);color:var(--bk-cyan);box-shadow:inset 0 -2px 0 var(--bk-cyan)}
-#view-biomek .bk-checks{display:flex;gap:14px;flex-wrap:wrap;height:36px;align-items:center}
-#view-biomek .bk-checks label{display:inline-flex;gap:7px;align-items:center;cursor:pointer}
-#view-biomek .bk-checks input{accent-color:var(--bk-cyan)}
-#view-biomek .bk-grow{flex:1}
-#view-biomek .bk-panel{padding:16px;display:flex;flex-direction:column;gap:14px}
-#view-biomek .bk-phead{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
-#view-biomek .bk-panel h2,.bk-pts h2,.bk-report h2{font-family:var(--bk-display);font-weight:600;font-size:20px;margin:0;letter-spacing:.03em;text-transform:uppercase;color:var(--bk-ink)}
-#view-biomek .bk-hint{font-size:12px;color:var(--bk-muted);margin:0}
-#view-biomek .bk-cols{display:grid;grid-template-columns:1fr 84px 84px;gap:8px;font-family:var(--bk-mono);font-size:10.5px;letter-spacing:.14em;color:var(--bk-muted);text-transform:uppercase;padding:0 2px}
-#view-biomek .bk-cols span:not(:first-child){text-align:right}
-#view-biomek .bk-tele{display:flex;flex-direction:column;gap:6px}
-#view-biomek .bk-trow{display:grid;grid-template-columns:1fr 84px 84px;gap:8px;align-items:center;padding:9px 10px;border:1px solid var(--bk-line);border-radius:6px;background:rgba(10,16,32,.6)}
-#view-biomek .bk-trow .nm{font-weight:600;font-size:13.5px;line-height:1.25;color:var(--bk-ink)}
-#view-biomek .bk-trow .nm small{display:block;font-weight:400;color:var(--bk-muted);font-size:11px;margin-top:2px}
-#view-biomek .bk-val{display:flex;flex-direction:column;align-items:flex-end;gap:5px}
-#view-biomek .bk-val b{font-family:var(--bk-mono);font-weight:700;font-size:18px;font-variant-numeric:tabular-nums;line-height:1}
-#view-biomek .bk-val.e b{color:var(--bk-left)}
-#view-biomek .bk-val.d b{color:var(--bk-right)}
-#view-biomek .bk-val.c b{color:var(--bk-cyan)}
-#view-biomek .bk-val.na b{color:var(--bk-dim)}
-#view-biomek .bk-gauge{width:100%;height:3px;border-radius:2px;background:var(--bk-line);overflow:hidden}
-#view-biomek .bk-gauge i{display:block;height:100%;width:var(--p,0%);background:currentColor;box-shadow:0 0 6px currentColor}
-#view-biomek .bk-val.e .bk-gauge{color:var(--bk-left)}
-#view-biomek .bk-val.d .bk-gauge{color:var(--bk-right)}
-#view-biomek .bk-val.c .bk-gauge{color:var(--bk-cyan)}
-#view-biomek .bk-trow.central .bk-val{grid-column:2 / 4}
-#view-biomek .bk-pts{padding:16px;display:flex;flex-direction:column;gap:12px}
-#view-biomek .bk-ptsbody{display:grid;grid-template-columns:108px 1fr;gap:12px;align-items:start}
-#view-biomek .bk-bodymap{width:108px;height:auto;display:block}
-#view-biomek .bk-bodymap .sil{fill:rgba(197,160,80,.05);stroke:rgba(197,160,80,.22);stroke-width:1}
-#view-biomek .bk-bodymap .bn{stroke:var(--bk-line2);stroke-width:2;stroke-linecap:round}
-#view-biomek .bk-bodymap .bn.on{stroke:rgba(197,160,80,.45)}
-#view-biomek .bk-bodymap .pt{cursor:pointer;outline:none}
-#view-biomek .bk-bodymap .pt circle,.bk-bodymap .pt rect{stroke-width:2;fill:#0B1222;transition:fill .15s}
-#view-biomek .bk-bodymap .pt.e circle{stroke:var(--bk-left)}
-#view-biomek .bk-bodymap .pt.d circle{stroke:var(--bk-right)}
-#view-biomek .bk-bodymap .pt.c rect{stroke:var(--bk-cyan)}
-#view-biomek .bk-bodymap .pt.on.e circle{fill:var(--bk-left)}
-#view-biomek .bk-bodymap .pt.on.d circle{fill:var(--bk-right)}
-#view-biomek .bk-bodymap .pt.on.c rect{fill:var(--bk-cyan)}
-#view-biomek .bk-bodymap .pt:not(.on){opacity:.5}
-#view-biomek .bk-bodymap text{font-family:var(--bk-mono);font-size:8px;fill:var(--bk-muted);letter-spacing:.1em}
-#view-biomek .bk-groups{display:flex;flex-direction:column;gap:6px}
-#view-biomek .bk-gbtn{display:flex;align-items:center;justify-content:space-between;gap:6px;height:30px;padding:0 8px;white-space:nowrap;overflow:hidden;border-radius:4px;border:1px solid var(--bk-line2);background:var(--bk-raise);cursor:pointer;font-size:12px;color:var(--bk-muted);text-align:left}
-#view-biomek .bk-gbtn::after{content:"";width:26px;height:14px;border-radius:7px;background:var(--bk-line2);box-shadow:inset 0 0 0 2px var(--bk-line2);flex:none;transition:background .15s}
-#view-biomek .bk-gbtn[aria-pressed="true"]{color:var(--bk-ink);border-color:rgba(197,160,80,.4)}
-#view-biomek .bk-gbtn[aria-pressed="true"]::after{background:var(--bk-cyan);box-shadow:inset -12px 0 0 2px var(--bk-cyan),0 0 8px var(--bk-cyan-glow)}
-#view-biomek .bk-gbtn[aria-pressed="mixed"]{color:var(--bk-ink)}
-#view-biomek .bk-gbtn[aria-pressed="mixed"]::after{background:rgba(197,160,80,.35)}
-#view-biomek .bk-side{display:flex;flex-direction:column;gap:18px}
-#view-biomek .bk-legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--bk-muted)}
-#view-biomek .bk-legend span{display:inline-flex;align-items:center;gap:7px}
-#view-biomek .bk-mk{width:12px;height:12px;border-radius:50%;background:#0B1222;border:2px solid currentColor;display:inline-block;box-shadow:0 0 6px currentColor}
-#view-biomek .bk-mk.sq{border-radius:2px;transform:rotate(45deg);width:10px;height:10px}
-#view-biomek .bk-mk.fx{border-style:dashed}
-#view-biomek .bk-report{padding:clamp(16px,2.4vw,28px);display:flex;flex-direction:column;gap:24px}
-#view-biomek .bk-rhead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;align-items:flex-end}
-#view-biomek .bk-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
-#view-biomek .bk-kpi{border:1px solid var(--bk-line);border-radius:6px;padding:12px 14px;background:rgba(10,16,32,.6)}
-#view-biomek .bk-kpi .bk-lbl{display:block}
-#view-biomek .bk-kpi b{display:block;font-family:var(--bk-display);font-weight:700;font-size:26px;line-height:1.1;margin-top:4px;color:var(--bk-ink)}
-#view-biomek .bk-kpi b em{font-style:normal;font-size:14px;color:var(--bk-muted);margin-left:3px;font-family:var(--bk-mono);font-weight:500}
-#view-biomek .bk-findings{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-#view-biomek .bk-findings li{display:grid;grid-template-columns:88px 1fr;gap:14px;align-items:baseline;padding:11px 14px;border-radius:6px;background:rgba(10,16,32,.6);border:1px solid var(--bk-line);border-left-width:3px}
-#view-biomek .bk-findings li.crit{border-left-color:var(--bk-crit)}
-#view-biomek .bk-findings li.warn{border-left-color:var(--bk-warn)}
-#view-biomek .bk-findings li.info{border-left-color:var(--bk-cyan2)}
-#view-biomek .bk-pill{font-family:var(--bk-mono);font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:3px 8px;border-radius:3px;justify-self:start}
-#view-biomek .bk-pill.info{background:var(--bk-info-bg);color:var(--bk-info)}
-#view-biomek .bk-pill.warn{background:var(--bk-warn-bg);color:var(--bk-warn)}
-#view-biomek .bk-pill.crit{background:var(--bk-crit-bg);color:var(--bk-crit)}
-#view-biomek .bk-findings p{margin:0;max-width:82ch;color:var(--bk-ink)}
-#view-biomek h3.bk-h3{font-family:var(--bk-mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--bk-cyan);margin:0 0 10px;font-weight:500}
-#view-biomek .bk-tscroll{overflow-x:auto;border:1px solid var(--bk-line);border-radius:6px}
-#view-biomek .bk-rt{min-width:780px;border-collapse:collapse;width:100%}
-#view-biomek .bk-rt th,.bk-rt td{padding:9px 12px;border-bottom:1px solid var(--bk-line);text-align:right;font-variant-numeric:tabular-nums;color:var(--bk-ink)}
-#view-biomek .bk-rt tr:last-child td{border-bottom:0}
-#view-biomek .bk-rt th:first-child,.bk-rt td:first-child,.bk-rt th:nth-child(2),.bk-rt td:nth-child(2){text-align:left}
-#view-biomek .bk-rt thead th{font-family:var(--bk-mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--bk-muted);font-weight:500;white-space:nowrap;background:rgba(10,16,32,.8)}
-#view-biomek .bk-rt td{font-family:var(--bk-mono);font-size:13px}
-#view-biomek .bk-rt td:first-child{font-family:var(--bk-sans);font-weight:600}
-#view-biomek .bk-rt td:first-child small{display:block;font-weight:400;color:var(--bk-muted);font-size:11.5px}
-#view-biomek .bk-rt td:nth-child(2){font-family:var(--bk-sans)}
-#view-biomek .bk-rt button.bk-seek{border:0;background:none;padding:0;font:inherit;color:var(--bk-cyan);cursor:pointer;border-bottom:1px dashed rgba(197,160,80,.5)}
-#view-biomek .bk-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:0}
-#view-biomek .bk-dot.e{background:var(--bk-left);box-shadow:0 0 6px var(--bk-left)}
-#view-biomek .bk-dot.d{background:var(--bk-right);box-shadow:0 0 6px var(--bk-right)}
-#view-biomek .bk-pbar{display:inline-block;width:56px;height:4px;border-radius:2px;background:var(--bk-line);vertical-align:middle;margin-left:8px;overflow:hidden}
-#view-biomek .bk-pbar b{display:block;height:100%;background:var(--bk-cyan);box-shadow:0 0 6px var(--bk-cyan)}
-#view-biomek .bk-chartbox{display:flex;flex-direction:column;gap:10px}
-#view-biomek .bk-charthead{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center}
-#view-biomek #bk-chart{width:100%;height:280px;display:block;cursor:crosshair;border:1px solid var(--bk-line);border-radius:6px;background:rgba(3,6,12,.6)}
-#view-biomek .bk-actions{display:flex;flex-wrap:wrap;gap:8px}
-#view-biomek .bk-note{font-size:12.5px;color:var(--bk-muted);max-width:92ch;margin:0;border-top:1px solid var(--bk-line);padding-top:14px}
-#view-biomek .bk-copybox{width:100%;height:140px;font-family:var(--bk-mono);font-size:12px;border:1px solid var(--bk-line2);border-radius:6px;background:var(--bk-bg2);color:var(--bk-ink);padding:8px}
-#view-biomek .bk-toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--bk-panel-solid);color:var(--bk-ink);border:1px solid var(--bk-cyan);box-shadow:0 0 20px -4px var(--bk-cyan-glow);padding:9px 16px;border-radius:5px;font-size:13px;z-index:10000}
-#view-biomek #bk-vid{position:absolute;width:2px;height:2px;opacity:0;pointer-events:none;left:0;top:0}
-#view-biomek .bk-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-#view-biomek .bk-corr{flex-basis:100%;display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding-top:12px;border-top:1px solid var(--bk-line)}
-#view-biomek .bk-corr .bk-hint{flex:1 1 260px}
-#view-biomek .bk-btn[aria-pressed="true"]{background:rgba(255,181,71,.14);color:var(--bk-warn);border-color:var(--bk-warn);box-shadow:0 0 16px -4px rgba(255,181,71,.5)}
-#view-biomek .bk-btn .n{font-family:var(--bk-mono);font-size:11px;color:var(--bk-muted)}
-#view-biomek .bk-stage.correcting{border-color:var(--bk-warn);box-shadow:0 0 0 2px rgba(255,181,71,.25)}
-#view-biomek .bk-stage.correcting #bk-view{touch-action:none;cursor:crosshair}
-#view-biomek .bk-foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-family:var(--bk-mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--bk-dim)}
-
-
 </style>
 <!-- ===== LOGIN SCREEN ===== -->
 <style>
@@ -794,15 +606,11 @@ textarea.field-input{resize:vertical;min-height:80px;line-height:1.5}
       </div>
       <div class="sb-item" data-view="payments">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
-        <span class="sb-label">Pagamentos</span>
+        <span class="sb-label">Recebimentos</span>
       </div>
       <div class="sb-item" data-view="schedule">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
         <span class="sb-label">Grade</span>
-      </div>
-      <div class="sb-item" data-view="biomek">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2"/><line x1="12" y1="7" x2="12" y2="13"/><line x1="12" y1="13" x2="7" y2="19"/><line x1="12" y1="13" x2="17" y2="19"/><line x1="8" y1="10" x2="16" y2="10"/></svg>
-        <span class="sb-label">BiomeK</span>
       </div>
       <div class="sb-item" data-view="reports">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
@@ -868,6 +676,11 @@ textarea.field-input{resize:vertical;min-height:80px;line-height:1.5}
             <div class="stat-sub">cadastrados</div>
           </div>
 
+          <div class="stat-card">
+            <div class="stat-label">Recebido no Mês</div>
+            <div class="stat-val" id="stat-recebido" style="color:var(--green)">R$0</div>
+            <div class="stat-sub" id="stat-recebido-sub">0 pagamento(s)</div>
+          </div>
           <div class="stat-card">
             <div class="stat-label">Pendentes</div>
             <div class="stat-val" id="stat-pendentes" style="color:var(--warn)">0</div>
@@ -1007,6 +820,10 @@ textarea.field-input{resize:vertical;min-height:80px;line-height:1.5}
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><polyline points="3 6 4 6"/><polyline points="3 12 4 12"/><polyline points="3 18 4 18"/></svg>
             <span id="sort-label">Recentes</span>
           </button>
+          <button onclick="exportarPlanilhaExcel()" title="Exportar planilha Excel" style="display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:8px;border:1px solid rgba(109,175,122,0.4);background:rgba(109,175,122,0.08);color:var(--green);cursor:pointer;font-size:12px;font-family:var(--sans);transition:all .15s">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+            Excel
+          </button>
         </div>
         <div class="table-wrap">
           <div class="table-head" style="grid-template-columns:2fr 1fr 2fr 0.8fr 1.4fr 1fr">
@@ -1037,20 +854,156 @@ textarea.field-input{resize:vertical;min-height:80px;line-height:1.5}
         <div id="schedule-grid"></div>
       </div>
 
-      <!-- PAYMENTS -->
+      <!-- RECEBIMENTOS -->
       <div class="view" id="view-payments">
-        <div class="sec-header"><span class="sec-title">Pagamentos</span></div>
-        <div class="table-wrap">
-          <div class="table-head pay-row">
-            <div class="th">Paciente</div>
-            <div class="th">Valor</div>
-            <div class="th">Mês</div>
-            <div class="th">Data</div>
-            <div class="th">Recibo</div>
+        <div class="sec-header" style="flex-wrap:wrap;gap:10px">
+          <span class="sec-title">Recebimentos</span>
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+            <select id="rec-mes-sel" onchange="renderPayments()" style="background:var(--bg3);border:1px solid var(--border2);color:var(--text);border-radius:8px;padding:6px 10px;font-size:13px;cursor:pointer"></select>
+            <button class="btn btn-sm" onclick="recGerarPDF()" style="background:var(--accent-dim);border:1px solid var(--border2);color:var(--accent);gap:6px;display:flex;align-items:center">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+              Gerar PDF
+            </button>
           </div>
-          <div id="payments-list"></div>
         </div>
-        <div id="payments-empty" style="text-align:center;padding:48px;color:var(--text3);font-size:14px;display:none">Nenhum pagamento registrado ainda.</div>
+
+        <!-- Resumo do mês -->
+        <div id="rec-resumo" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:20px"></div>
+
+        <!-- Pagos no mês -->
+        <div style="margin-bottom:24px">
+          <div style="font-size:12px;font-family:var(--mono);color:var(--accent);letter-spacing:.1em;text-transform:uppercase;margin-bottom:12px;display:flex;align-items:center;gap:8px">
+            <span style="width:8px;height:8px;border-radius:50%;background:var(--green);display:inline-block"></span>
+            Pagamentos Recebidos
+          </div>
+          <div class="table-wrap">
+            <div class="table-head" style="display:grid;grid-template-columns:2fr 1fr 1fr 1fr 80px;gap:0">
+              <div class="th">Paciente</div>
+              <div class="th">Valor</div>
+              <div class="th">Data Pag.</div>
+              <div class="th">Referência</div>
+              <div class="th">Recibo</div>
+            </div>
+            <div id="payments-list"></div>
+          </div>
+          <div id="payments-empty" style="text-align:center;padding:32px;color:var(--text3);font-size:14px;display:none">Nenhum pagamento registrado neste mês.</div>
+        </div>
+
+        <!-- Vencidos / Pendentes -->
+        <div style="margin-bottom:24px">
+          <div style="font-size:12px;font-family:var(--mono);color:var(--warn);letter-spacing:.1em;text-transform:uppercase;margin-bottom:12px;display:flex;align-items:center;gap:8px">
+            <span style="width:8px;height:8px;border-radius:50%;background:var(--warn);display:inline-block"></span>
+            Pendentes / Vencidos
+          </div>
+          <div id="rec-vencidos-list"></div>
+          <div id="rec-vencidos-empty" style="text-align:center;padding:24px;color:var(--text3);font-size:14px;display:none">Nenhum paciente com pagamento pendente.</div>
+        </div>
+
+        <!-- Outros Atendimentos -->
+        <div style="background:var(--bg2);border:1px solid var(--border);border-radius:16px;padding:20px;margin-bottom:24px">
+          <div style="font-size:12px;font-family:var(--mono);color:var(--accent);letter-spacing:.1em;text-transform:uppercase;margin-bottom:16px;display:flex;align-items:center;justify-content:space-between">
+            <div style="display:flex;align-items:center;gap:8px">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+              Outros Atendimentos / Receitas
+            </div>
+            <button class="btn btn-sm" onclick="recAbrirOutros()" style="background:var(--accent);color:#000;font-weight:600">+ Adicionar</button>
+          </div>
+          <div id="outros-list"></div>
+          <div id="outros-empty" style="text-align:center;padding:16px;color:var(--text3);font-size:13px;display:none">Nenhum outro atendimento registrado.</div>
+        </div>
+
+        <!-- Leitura de PIX por imagem -->
+        <div style="background:var(--bg2);border:1px solid var(--border);border-radius:16px;padding:20px">
+          <div style="font-size:12px;font-family:var(--mono);color:var(--accent);letter-spacing:.1em;text-transform:uppercase;margin-bottom:16px;display:flex;align-items:center;gap:8px">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            Registrar Pagamento via Print de PIX
+          </div>
+          <div style="font-size:13px;color:var(--text2);margin-bottom:14px">Envie um print do seu banco. A IA identifica nome, valor e data automaticamente.</div>
+          <div id="pix-drop-area" onclick="document.getElementById('pix-img-input').click()" style="border:2px dashed var(--border2);border-radius:12px;padding:28px;text-align:center;cursor:pointer;transition:border-color .2s;position:relative" onmouseenter="this.style.borderColor='var(--accent)'" onmouseleave="this.style.borderColor='var(--border2)'">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--text3)" stroke-width="1.5" style="margin-bottom:8px"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            <div style="color:var(--text3);font-size:13px">Clique ou arraste o print aqui</div>
+            <div style="color:var(--text3);font-size:11px;margin-top:4px;font-family:var(--mono)">JPG, PNG, WebP</div>
+          </div>
+          <input type="file" id="pix-img-input" accept="image/*" style="display:none" onchange="recLerPix(this)">
+          <div id="pix-preview" style="display:none;margin-top:14px">
+            <img id="pix-img-preview" style="max-height:200px;border-radius:8px;border:1px solid var(--border)">
+          </div>
+          <div id="pix-status" style="margin-top:12px;font-size:13px;color:var(--text2);display:none"></div>
+          <div id="pix-resultado" style="display:none;margin-top:14px;background:var(--bg3);border:1px solid var(--border2);border-radius:12px;padding:16px">
+            <div style="font-size:12px;color:var(--accent);font-family:var(--mono);margin-bottom:10px">DADOS IDENTIFICADOS PELA IA</div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px">
+              <div>
+                <label style="font-size:11px;color:var(--text3);font-family:var(--mono)">NOME / PACIENTE</label>
+                <input id="pix-nome" class="field-input" style="margin-top:4px" placeholder="Nome identificado">
+              </div>
+              <div>
+                <label style="font-size:11px;color:var(--text3);font-family:var(--mono)">VALOR (R$)</label>
+                <input id="pix-valor" class="field-input" style="margin-top:4px" type="number" placeholder="0,00">
+              </div>
+              <div>
+                <label style="font-size:11px;color:var(--text3);font-family:var(--mono)">DATA</label>
+                <input id="pix-data" class="field-input" style="margin-top:4px" placeholder="DD/MM/AAAA">
+              </div>
+              <div>
+                <label style="font-size:11px;color:var(--text3);font-family:var(--mono)">DESCRIÇÃO</label>
+                <input id="pix-desc" class="field-input" style="margin-top:4px" placeholder="Ex: Mensalidade, Avaliação...">
+              </div>
+            </div>
+            <div style="display:flex;gap:8px">
+              <button class="btn btn-sm" onclick="recConfirmarPix()" style="background:var(--green);color:#000;font-weight:600;flex:1">✓ Confirmar e Registrar</button>
+              <button class="btn btn-sm" onclick="recCancelarPix()" style="background:var(--bg4);color:var(--text2)">Cancelar</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MODAL: Outros Atendimentos -->
+      <div class="modal-overlay" id="modal-outros" onclick="if(event.target===this)closeModal('modal-outros')">
+        <div class="modal" style="max-width:480px;width:90%">
+          <div class="modal-header">
+            <span class="modal-title">Registrar Outro Atendimento</span>
+            <button class="modal-close" onclick="closeModal('modal-outros')">×</button>
+          </div>
+          <div style="padding:20px;display:flex;flex-direction:column;gap:14px">
+            <div>
+              <label class="field-label">Descrição / Serviço *</label>
+              <input id="outros-desc" class="field-input" placeholder="Ex: Avaliação postural, Consulta particular, Palestra...">
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+              <div>
+                <label class="field-label">Valor (R$) *</label>
+                <input id="outros-valor" class="field-input" type="number" placeholder="0,00" min="0" step="0.01">
+              </div>
+              <div>
+                <label class="field-label">Data</label>
+                <input id="outros-data" class="field-input" type="date">
+              </div>
+            </div>
+            <div>
+              <label class="field-label">Nome do Paciente / Cliente</label>
+              <input id="outros-nome" class="field-input" placeholder="Opcional">
+            </div>
+            <div>
+              <label class="field-label">Forma de Pagamento</label>
+              <select id="outros-forma" class="field-input">
+                <option value="PIX">PIX</option>
+                <option value="Cartão">Cartão</option>
+                <option value="Dinheiro">Dinheiro</option>
+                <option value="Transferência">Transferência</option>
+                <option value="Outro">Outro</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label">Observações</label>
+              <textarea id="outros-obs" class="field-input" rows="2" placeholder="Anotações adicionais..." style="resize:vertical"></textarea>
+            </div>
+            <div id="outros-edit-id" style="display:none"></div>
+            <div style="display:flex;gap:10px;margin-top:4px">
+              <button class="btn" onclick="recSalvarOutros()" style="flex:1;background:var(--accent);color:#000;font-weight:700">Salvar</button>
+              <button class="btn btn-sm" onclick="closeModal('modal-outros')" style="background:var(--bg3);color:var(--text2)">Cancelar</button>
+            </div>
+          </div>
+        </div>
       </div>
 
       <!-- REPORTS -->
@@ -1062,165 +1015,6 @@ textarea.field-input{resize:vertical;min-height:80px;line-height:1.5}
         <div id="reports-list"></div>
         <div id="reports-empty" style="text-align:center;padding:48px;color:var(--text3);font-size:14px;display:none">Nenhum relatório gerado ainda. Abra um paciente e gere o relatório.</div>
       </div>
-
-      <!-- BIOMEK -->
-      <div class="view" id="view-biomek" style="height:100%;display:flex;flex-direction:column;overflow:hidden;padding:0">
-        <div id="biomek-root" style="flex:1;overflow-y:auto;"><div class="bk-app">
-  <header class="bk-bar">
-    <div class="bk-brand">
-      <svg viewBox="0 0 64 64" aria-hidden="true">
-        <defs><linearGradient id="bk-lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#132447"/><stop offset="1" stop-color="#060B18"/></linearGradient></defs>
-        <rect x="2" y="2" width="60" height="60" rx="14" fill="url(#bk-lg)" stroke="#27395C" stroke-width="1.5"/>
-        <g stroke-linecap="round" stroke-width="4.5" fill="none">
-          <path d="M22 14 V50" stroke="#C5A050"/><path d="M22 33 L43 15" stroke="#FF4D6D"/><path d="M22 33 L44 50" stroke="#2BF5A6"/>
-        </g>
-        <g fill="#F2FAFF" stroke-width="2.4">
-          <circle cx="22" cy="14" r="4.2" stroke="#C5A050"/><circle cx="22" cy="50" r="4.2" stroke="#C5A050"/>
-          <circle cx="22" cy="33" r="5.2" stroke="#C5A050"/><circle cx="43" cy="15" r="4.2" stroke="#FF4D6D"/>
-          <circle cx="44" cy="50" r="4.2" stroke="#2BF5A6"/>
-        </g>
-      </svg>
-      <div>
-        <p class="bk-word">Biome<b>K</b></p>
-        <p class="bk-tagline">Kinematic lab · análise biomecânica por vídeo</p>
-      </div>
-    </div>
-    <div class="bk-chips">
-      <span class="bk-chip">33 pontos · cinemática 2D</span>
-      <span class="bk-chip" id="bk-status" data-s="idle"><i></i><span>Motor de pose: em espera</span></span>
-    </div>
-  </header>
-
-  <div class="bk-work">
-    <section aria-label="Vídeo">
-      <div class="bk-stage" id="bk-stage">
-        <canvas id="bk-view" width="1280" height="720"></canvas>
-        <span class="bk-corner tl"></span><span class="bk-corner tr"></span><span class="bk-corner bl"></span><span class="bk-corner br"></span>
-        <span class="bk-tag" id="bk-tag">Demonstração · agachamento em perfil</span>
-        <div class="bk-hud" aria-hidden="true"><span>T <b id="bk-hudT">00:00.00</b></span><span>Pontos <b id="bk-hudN">33</b></span></div>
-        <div class="bk-scan" id="bk-scan" hidden></div>
-        <div class="bk-drop" id="bk-drop">
-          <h2>Carregar captura</h2>
-          <p>Envie um vídeo MP4, MOV ou WebM, ou arraste o arquivo para esta área. Todo o processamento acontece localmente no navegador.</p>
-          <div class="bk-row"><button class="bk-btn primary" id="bk-pick" type="button">Escolher vídeo</button><kbd>Espaço reproduz · ← → quadro a quadro</kbd></div>
-        </div>
-        <div class="bk-progress" id="bk-prog" hidden><b></b></div>
-      </div>
-      <input type="file" id="bk-file" accept="video/*" class="bk-sr">
-      <video id="bk-vid" playsinline preload="auto"></video>
-
-      <div class="bk-transport">
-        <button class="bk-btn icon" id="bk-back" type="button" title="Quadro anterior (←)" aria-label="Quadro anterior" disabled><svg viewBox="0 0 16 16" fill="currentColor"><path d="M3 3h2v10H3zM13 3v10L6 8z"/></svg></button>
-        <button class="bk-btn icon" id="bk-play" type="button" title="Reproduzir / pausar (espaço)" aria-label="Reproduzir" disabled><svg viewBox="0 0 16 16" fill="currentColor" id="bk-playIcon"><path d="M4 2l10 6-10 6z"/></svg></button>
-        <button class="bk-btn icon" id="bk-fwd" type="button" title="Próximo quadro (→)" aria-label="Próximo quadro" disabled><svg viewBox="0 0 16 16" fill="currentColor"><path d="M11 3h2v10h-2zM3 3v10l7-5z"/></svg></button>
-        <input type="range" id="bk-seek" min="0" max="1000" value="0" step="1" aria-label="Posição no vídeo" disabled>
-        <span class="bk-time" id="bk-time">00:00.00 / 00:00.00</span>
-        <select id="bk-speed" aria-label="Velocidade">
-          <option value="0.25">0,25×</option><option value="0.5">0,5×</option><option value="1" selected>1×</option>
-        </select>
-      </div>
-
-      <div class="bk-controls">
-        <div class="bk-field"><span>Plano de filmagem</span>
-          <div class="bk-seg" role="group" aria-label="Plano de filmagem">
-            <button type="button" id="bk-pSag" aria-pressed="true">Sagital · perfil</button>
-            <button type="button" id="bk-pFro" aria-pressed="false">Frontal</button>
-          </div>
-        </div>
-        <div class="bk-field"><span>Modelo</span>
-          <select id="bk-model"><option value="heavy" selected>Máxima precisão</option><option value="full">Completo</option><option value="lite">Leve · rápido</option></select>
-        </div>
-        <div class="bk-field"><span>Amostragem</span>
-          <select id="bk-hz"><option value="10">10 Hz</option><option value="15">15 Hz</option><option value="30" selected>30 Hz</option></select>
-        </div>
-        <div class="bk-field"><span>Sobreposição</span>
-          <div class="bk-checks">
-            <label><input type="checkbox" id="bk-cSkel" checked> Segmentos</label>
-            <label><input type="checkbox" id="bk-cAng" checked> Ângulos</label>
-          </div>
-        </div>
-        <div class="bk-field"><span>Trajetórias</span>
-          <div class="bk-checks"><label><input type="checkbox" id="bk-cFilt" checked> Filtrar e corrigir</label></div>
-        </div>
-        <div class="bk-grow"></div>
-        <button class="bk-btn primary" id="bk-analyze" type="button" disabled>Analisar vídeo completo</button>
-        <div class="bk-corr">
-          <button class="bk-btn" id="bk-corrBtn" type="button" aria-pressed="false" disabled><svg viewBox="0 0 16 16" fill="currentColor"><path d="M11.3 1.3a1 1 0 0 1 1.4 0l2 2a1 1 0 0 1 0 1.4l-8.5 8.5-3.6.9.9-3.6z"/></svg>Corrigir pontos <span class="n" id="bk-corrN"></span></button>
-          <span class="bk-hint" id="bk-corrHint">Disponível após a análise.</span>
-          <button class="bk-btn" id="bk-corrUndo" type="button" disabled>Desfazer</button>
-          <button class="bk-btn" id="bk-corrClear" type="button" disabled>Limpar correções</button>
-        </div>
-      </div>
-    </section>
-
-    <div class="bk-side">
-    <section class="bk-pts bk-card" aria-label="Pontos exibidos">
-      <div class="bk-phead"><h2>Pontos</h2><span class="bk-lbl" id="bk-ptsCount">21/21 visíveis</span></div>
-      <div class="bk-ptsbody">
-        <svg class="bk-bodymap" id="bk-bodymap" viewBox="0 0 120 226" role="group" aria-label="Mapa corporal"></svg>
-        <div class="bk-groups" id="bk-groups"></div>
-      </div>
-      <div style="display:flex;gap:6px;margin-top:8px"><button class="bk-btn" id="bk-allOn" type="button">Exibir todos</button><button class="bk-btn" id="bk-allOff" type="button">Ocultar todos</button></div>
-      <p class="bk-hint">Clique nos pontos ou nos grupos para exibir/ocultar.</p>
-    </section>
-    <aside class="bk-panel bk-card" aria-live="polite">
-      <div class="bk-phead"><h2>Telemetria</h2><span class="bk-lbl" id="bk-liveHint">Demonstração</span></div>
-      <div class="bk-cols"><span>Medida</span><span><span class="bk-dot e"></span>Esq</span><span><span class="bk-dot d"></span>Dir</span></div>
-      <div class="bk-tele" id="bk-liveBody"></div>
-      <div class="bk-legend">
-        <span><i class="bk-mk" style="color:var(--bk-left)"></i>Esquerdo</span>
-        <span><i class="bk-mk" style="color:var(--bk-right)"></i>Direito</span>
-        <span><i class="bk-mk sq" style="color:var(--bk-cyan)"></i>Centro</span>
-        <span><i class="bk-mk fx" style="color:var(--bk-muted)"></i>Reconstruído</span>
-      </div>
-    </aside>
-    </div>
-  </div>
-
-  <section class="bk-report bk-card" id="bk-report" hidden>
-    <div class="bk-rhead">
-      <div>
-        <h3 class="bk-h3">Relatório</h3>
-        <h2>Avaliação biomecânica</h2>
-      </div>
-      <div class="bk-actions">
-        <button class="bk-btn" id="bk-copyTxt" type="button">Copiar laudo</button>
-        <button class="bk-btn" id="bk-copyCsv" type="button">Copiar série (CSV)</button>
-      </div>
-    </div>
-    <div class="bk-kpis" id="bk-meta"></div>
-    <textarea class="bk-copybox" id="bk-copybox" hidden readonly aria-label="Texto para copiar"></textarea>
-    <div>
-      <h3 class="bk-h3">Achados</h3>
-      <ul class="bk-findings" id="bk-findings"></ul>
-    </div>
-    <div>
-      <h3 class="bk-h3">Ângulos ao longo do movimento</h3>
-      <div class="bk-tscroll">
-        <table class="bk-rt">
-          <thead><tr><th>Medida</th><th>Lado</th><th>Mín</th><th>Máx</th><th>Amplitude</th><th>Média</th><th>Referência</th><th>Pico / ref.</th><th>Quadros válidos</th></tr></thead>
-          <tbody id="bk-rtBody"></tbody>
-        </table>
-      </div>
-    </div>
-    <div class="bk-chartbox">
-      <div class="bk-charthead">
-        <h3 class="bk-h3" style="margin:0">Curva angular</h3>
-        <select id="bk-chartSel" aria-label="Medida exibida no gráfico"></select>
-      </div>
-      <canvas id="bk-chart" aria-label="Gráfico do ângulo ao longo do tempo"></canvas>
-    </div>
-    <p class="bk-note">Estimativa 2D obtida por visão computacional (MediaPipe Pose Landmarker, 33 pontos), com filtragem Butterworth e rejeição de saltos por filtro de Hampel. Os resultados apoiam, mas não substituem, a avaliação clínica presencial.</p>
-  </section>
-
-  <footer class="bk-foot"><span>BiomeK · Kinematic Lab</span><span>Processamento local · nenhum vídeo sai do seu computador</span></footer>
-</div>
-<div class="bk-toast" id="bk-toast" hidden></div></div>
-      </div>
-
-    </div>
-  </div>
-</div>
 
 <!-- ===== MODAL: NOVO PACIENTE (WIZARD) ===== -->
 <div class="modal-overlay" id="modal-new">
@@ -1985,7 +1779,7 @@ async function saveState(){
   try{
     localStorage.setItem('biomovelab_v1',JSON.stringify({
       pacientes:pacientes.map(p=>({...p,media:p.media.map(m=>({...m,data:m.data?m.data.substring(0,200)+'...':''}))})),
-      pagamentos,relatoriosCount
+      pagamentos,relatoriosCount,outrosAtendimentos
     }));
   }catch(e){}
 
@@ -1999,7 +1793,7 @@ async function saveState(){
       ...p,
       media: p.media.map(m=>({...m, data: m.data && m.data.length>500 ? m.data.substring(0,500)+'[truncado]' : m.data}))
     }));
-    batch.set(ref, {pacientes: pacientesStrip, pagamentos, relatoriosCount, updatedAt: firebase.firestore.FieldValue.serverTimestamp()});
+    batch.set(ref, {pacientes: pacientesStrip, pagamentos, relatoriosCount, outrosAtendimentos, updatedAt: firebase.firestore.FieldValue.serverTimestamp()});
     await batch.commit();
     showSyncStatus('✓ sincronizado','ok');
   }catch(e){
@@ -2019,6 +1813,7 @@ async function loadState(){
         pacientes=d.pacientes||[];
         pagamentos=d.pagamentos||[];
         relatoriosCount=d.relatoriosCount||0;
+        outrosAtendimentos=d.outrosAtendimentos||[];
       }
     }catch(e){}
     renderDashboard(); renderPatients();
@@ -2032,6 +1827,7 @@ async function loadState(){
       pacientes = d.pacientes||[];
       pagamentos = d.pagamentos||[];
       relatoriosCount = d.relatoriosCount||0;
+      outrosAtendimentos = d.outrosAtendimentos||[];
       showSyncStatus('✓ dados carregados','ok');
     } else {
       // Firestore vazio — migrar do localStorage
@@ -2042,6 +1838,7 @@ async function loadState(){
           pacientes=d.pacientes||[];
           pagamentos=d.pagamentos||[];
           relatoriosCount=d.relatoriosCount||0;
+          outrosAtendimentos=d.outrosAtendimentos||[];
           if(pacientes.length>0 || pagamentos.length>0){
             showSyncStatus('⏳ migrando dados locais…','warn');
             await saveState();
@@ -2055,7 +1852,7 @@ async function loadState(){
     showSyncStatus('! usando dados locais','err');
     try{
       const saved=localStorage.getItem('biomovelab_v1');
-      if(saved){const d=JSON.parse(saved);pacientes=d.pacientes||[];pagamentos=d.pagamentos||[];relatoriosCount=d.relatoriosCount||0;}
+      if(saved){const d=JSON.parse(saved);pacientes=d.pacientes||[];pagamentos=d.pagamentos||[];relatoriosCount=d.relatoriosCount||0;outrosAtendimentos=d.outrosAtendimentos||[];}
     }catch(e2){}
   }
   renderDashboard(); renderPatients();
@@ -2072,6 +1869,7 @@ async function reloadFromFirestore(){
       pacientes = d.pacientes||[];
       pagamentos = d.pagamentos||[];
       relatoriosCount = d.relatoriosCount||0;
+      outrosAtendimentos = d.outrosAtendimentos||[];
       showSyncStatus('✓ dados restaurados','ok');
       showToast(`✓ ${pacientes.length} pacientes e ${pagamentos.length} pagamentos carregados do Firebase`);
     } else {
@@ -2436,7 +2234,7 @@ document.querySelectorAll('.sb-item').forEach(n=>{
     n.classList.add('active');
     const view=n.dataset.view;
     document.getElementById('view-'+view).classList.add('active');
-    const titles={dashboard:'Dashboard',patients:'Pacientes',payments:'Pagamentos',schedule:'Grade de Horários',reports:'Relatórios IA'};
+    const titles={dashboard:'Dashboard',patients:'Pacientes',payments:'Recebimentos',schedule:'Grade de Horários',reports:'Relatórios IA'};
     document.getElementById('topbar-title').textContent=titles[view]||view;
     document.getElementById('search-wrap').style.display=view==='patients'?'flex':'none';
     if(view==='patients')renderPatients();
@@ -2482,8 +2280,15 @@ function closeModal(id){document.getElementById(id).classList.remove('open');}
 // DASHBOARD
 // ============================================================
 function renderDashboard(){
-  const mes=new Date().toISOString().slice(0,7);
-  const pags=pagamentos.filter(p=>p.mes===mes);
+  const mes=new Date().toISOString().slice(0,7); // AAAA-MM
+  const pags=pagamentos.filter(p=>{
+    if(!p.mes)return false;
+    if(p.mes===mes)return true;
+    // legado MM/AAAA
+    const pts=p.mes.split('/');
+    if(pts.length===2){const m=pts[0].padStart(2,'0'),a=pts[1];return `${a}-${m}`===mes;}
+    return false;
+  });
   const recebido=pags.reduce((s,p)=>s+p.valor,0);
   document.getElementById('stat-total').textContent=pacientes.length;
   document.getElementById('stat-recebido').textContent='R$'+recebido.toLocaleString('pt-BR',{minimumFractionDigits:0});
@@ -2501,55 +2306,85 @@ function renderAniversariantes(){
   const elList = document.getElementById('aniv-list');
   const elBadge = document.getElementById('aniv-mes-badge');
   if(!elList) return;
-  const hoje = new Date();
-  const mesAtual = hoje.getMonth()+1; // 1-12
-  const diaHoje = hoje.getDate();
-  const MESES = ['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
 
-  // Normaliza data de nascimento: aceita p.nasc (AAAA-MM-DD) ou p.nascimento (DD/MM/AAAA)
+  const hoje = new Date();
+  const mesAtual = hoje.getMonth() + 1; // 1–12
+  const diaHoje = hoje.getDate();
+  const anoAtual = hoje.getFullYear();
+  const MESES_FULL = ['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+  const MESES_ABREV = ['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
+  const nomeMes = MESES_ABREV[mesAtual - 1];
+
+  // Normaliza qualquer formato de data para AAAA-MM-DD
   function getNasc(p){
-    if(p.nasc && p.nasc.match(/^\d{4}-\d{2}-\d{2}$/)) return p.nasc;
-    if(p.nascimento && p.nascimento.match(/^\d{2}\/\d{2}\/\d{4}$/)){
-      const [d,m,a] = p.nascimento.split('/');
-      return `${a}-${m}-${d}`;
+    // Formato preferencial do input type="date": AAAA-MM-DD
+    if(p.nasc){
+      const v = String(p.nasc).trim();
+      if(/^\d{4}-\d{2}-\d{2}$/.test(v)) return v;
+      // Pode vir como DD/MM/AAAA se foi salvo manualmente
+      if(/^\d{2}\/\d{2}\/\d{4}$/.test(v)){
+        const [d,m,a] = v.split('/'); return `${a}-${m}-${d}`;
+      }
+    }
+    // Campo legado p.nascimento
+    if(p.nascimento){
+      const v = String(p.nascimento).trim();
+      if(/^\d{2}\/\d{2}\/\d{4}$/.test(v)){
+        const [d,m,a] = v.split('/'); return `${a}-${m}-${d}`;
+      }
+      if(/^\d{4}-\d{2}-\d{2}$/.test(v)) return v;
     }
     return null;
   }
 
-  const anivs = pacientes
-    .map(p => ({ p, nasc: getNasc(p) }))
-    .filter(x => x.nasc)
-    .map(({p, nasc}) => {
-      const d = new Date(nasc + 'T12:00');
-      return { p, mes: d.getMonth()+1, dia: d.getDate(), nasc };
-    })
-    .filter(x => x.mes === mesAtual)
-    .sort((a,b) => a.dia - b.dia);
-
-  const nomeMes = MESES[mesAtual-1];
-  elBadge.textContent = anivs.length + ' em ' + nomeMes;
-
-  if(anivs.length === 0){
-    elList.innerHTML = '<div style="font-size:12px;color:var(--text3);text-align:center;padding:20px 0">Nenhum aniversariante em ' + nomeMes + '</div>';
+  // Se pacientes ainda não carregou (array vazio logo após init), mostrar placeholder
+  if(!pacientes || pacientes.length === 0){
+    elBadge.textContent = `0 em ${nomeMes}`;
+    elList.innerHTML = `<div style="font-size:12px;color:var(--text3);text-align:center;padding:20px 0">Aguardando dados…</div>`;
     return;
   }
 
-  elList.innerHTML = anivs.map(({p, dia, nasc}) => {
+  const comData = pacientes.filter(p => getNasc(p) !== null);
+
+  const anivs = comData
+    .map(p => {
+      const nasc = getNasc(p);
+      const d = new Date(nasc + 'T12:00:00');
+      return { p, nasc, mes: d.getMonth() + 1, dia: d.getDate(), anoNasc: d.getFullYear() };
+    })
+    .filter(x => x.mes === mesAtual)
+    .sort((a, b) => a.dia - b.dia);
+
+  elBadge.textContent = anivs.length + ' em ' + MESES_FULL[mesAtual - 1];
+
+  if(anivs.length === 0){
+    // Mostrar quantos têm data cadastrada para ajudar no diagnóstico
+    const semData = pacientes.length - comData.length;
+    elList.innerHTML = `<div style="font-size:12px;color:var(--text3);text-align:center;padding:20px 0">
+      Nenhum aniversariante em ${MESES_FULL[mesAtual-1]}
+      ${semData > 0 ? `<br><span style="font-size:10px;color:var(--text3)">(${semData} paciente(s) sem data de nascimento cadastrada)</span>` : ''}
+    </div>`;
+    return;
+  }
+
+  elList.innerHTML = anivs.map(({p, dia, anoNasc}) => {
     const isHoje = dia === diaHoje;
-    const jaFoi = dia < diaHoje;
-    const anoAtual = hoje.getFullYear();
-    const idade = anoAtual - new Date(nasc+'T12:00').getFullYear();
+    const jaFoi  = dia < diaHoje;
+    const idade  = anoAtual - anoNasc;
     return `
     <div style="display:flex;align-items:center;gap:10px;padding:7px 10px;border-radius:9px;
-      background:${isHoje ? 'rgba(255,170,0,.1)' : 'var(--bg3)'};
-      border:1px solid ${isHoje ? 'rgba(255,170,0,.35)' : 'var(--border)'};
-      opacity:${jaFoi ? '.55' : '1'}">
-      <div style="font-family:var(--mono);font-size:18px;font-weight:600;color:${isHoje?'var(--warn)':'var(--accent)'};min-width:28px;text-align:center;line-height:1">${dia}</div>
+      background:${isHoje ? 'rgba(255,170,0,.12)' : 'var(--bg3)'};
+      border:1px solid ${isHoje ? 'rgba(255,170,0,.4)' : 'var(--border)'};
+      opacity:${jaFoi ? '.5' : '1'}">
+      <div style="font-family:var(--mono);font-size:19px;font-weight:700;
+        color:${isHoje ? 'var(--warn)' : 'var(--accent)'};min-width:28px;text-align:center;line-height:1">${dia}</div>
       <div style="flex:1;min-width:0">
-        <div style="font-size:12px;font-weight:600;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${p.nome.split(' ').slice(0,2).join(' ')}</div>
+        <div style="font-size:12px;font-weight:600;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">
+          ${p.nome.split(' ').slice(0,2).join(' ')}
+        </div>
         <div style="font-size:10px;color:var(--text3);font-family:var(--mono)">${idade} anos</div>
       </div>
-      ${isHoje ? '<span style="font-size:14px" title="Hoje!">🎂</span>' : ''}
+      ${isHoje ? '<span style="font-size:15px" title="Hoje é o aniversário!">🎂</span>' : ''}
     </div>`;
   }).join('');
 }
@@ -3251,22 +3086,371 @@ function deleteCurrentPatient(){
 }
 
 // ============================================================
-// PAYMENTS
+// RECEBIMENTOS (aba Pagamentos reformulada)
 // ============================================================
+
+// Dados de outros atendimentos e pix registrados
+let outrosAtendimentos = [];
+
+function recIniciarMeses(){
+  const sel=document.getElementById('rec-mes-sel');
+  if(!sel)return;
+  const now=new Date();
+  const meses=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+  sel.innerHTML='';
+  for(let i=0;i<12;i++){
+    const d=new Date(now.getFullYear(),now.getMonth()-i,1);
+    const val=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`;
+    const opt=document.createElement('option');
+    opt.value=val;
+    opt.textContent=`${meses[d.getMonth()]} ${d.getFullYear()}`;
+    if(i===0)opt.selected=true;
+    sel.appendChild(opt);
+  }
+}
+
+function recGetMesSel(){
+  const sel=document.getElementById('rec-mes-sel');
+  return sel?sel.value:'';
+}
+
 function renderPayments(){
+  recIniciarMeses();
+  const mesSel=recGetMesSel(); // "AAAA-MM"
+  if(!mesSel)return;
+  const [anoS,mesS]=mesSel.split('-');
+  const anoN=parseInt(anoS), mesN=parseInt(mesS);
+  const mesesNome=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+  const mesNome=mesesNome[mesN-1]+' '+anoN;
+
+  // ── PAGAMENTOS RECEBIDOS do mês ──
+  // Filtra pela mes string no formato "MM/AAAA" ou pelo mesSel
+  const pagsDoMes=pagamentos.filter(pg=>{
+    if(!pg.mes)return false;
+    // mes pode ser "05/2026" ou "2026-05"
+    if(pg.mes===mesSel)return true;
+    const partes=pg.mes.split('/');
+    if(partes.length===2){
+      const m=partes[0].padStart(2,'0'), a=partes[1];
+      return `${a}-${m}`===mesSel;
+    }
+    return false;
+  });
+
   const list=document.getElementById('payments-list');
   const empty=document.getElementById('payments-empty');
-  if(!pagamentos.length){list.innerHTML='';empty.style.display='block';return;}
-  empty.style.display='none';
-  list.innerHTML=[...pagamentos].reverse().map(pg=>`
-    <div class="table-row pay-row">
-      <div class="td name">${pg.nome}</div>
-      <div class="td val">R$${pg.valor.toLocaleString('pt-BR')}</div>
-      <div class="td">${pg.mes}</div>
-      <div class="td">${pg.data}</div>
-      <div class="td"><span class="badge badge-success">${pg.recibo}</span></div>
+  if(!pagsDoMes.length){list.innerHTML='';empty.style.display='block';}
+  else{
+    empty.style.display='none';
+    list.innerHTML=[...pagsDoMes].reverse().map(pg=>`
+      <div class="table-row" style="display:grid;grid-template-columns:2fr 1fr 1fr 1fr 80px;gap:0;align-items:center">
+        <div class="td name">${pg.nome}</div>
+        <div class="td val" style="color:var(--green)">R$ ${Number(pg.valor).toLocaleString('pt-BR',{minimumFractionDigits:2})}</div>
+        <div class="td">${pg.data||'—'}</div>
+        <div class="td">${pg.mes||'—'}</div>
+        <div class="td"><span class="badge badge-success" style="font-size:10px">${pg.recibo||'Sim'}</span></div>
+      </div>
+    `).join('');
+  }
+
+  // ── VENCIDOS / PENDENTES ──
+  const vencList=document.getElementById('rec-vencidos-list');
+  const vencEmpty=document.getElementById('rec-vencidos-empty');
+  const pendentes=pacientes.filter(p=>!p.pago);
+  if(!pendentes.length){vencList.innerHTML='';vencEmpty.style.display='block';}
+  else{
+    vencEmpty.style.display='none';
+    vencList.innerHTML=pendentes.map(p=>`
+      <div style="display:flex;align-items:center;justify-content:space-between;background:var(--bg2);border:1px solid rgba(212,144,42,0.25);border-radius:12px;padding:14px 16px;margin-bottom:8px">
+        <div style="flex:1;min-width:0">
+          <div style="font-weight:600;font-size:14px;margin-bottom:4px">${p.nome}</div>
+          <div style="font-size:12px;font-family:var(--mono);color:var(--text3);display:flex;gap:12px;flex-wrap:wrap">
+            <span style="color:var(--warn)">CPF: ${p.cpf||'não cadastrado'}</span>
+            ${p.venc?`<span>Venc: dia ${p.venc}</span>`:''}
+            <span>R$ ${(p.valor||160).toLocaleString('pt-BR',{minimumFractionDigits:2})}/mês</span>
+          </div>
+        </div>
+        <div style="display:flex;gap:8px;flex-shrink:0">
+          <button class="btn btn-sm" onclick="recMarcarPago(${p.id})" style="background:var(--green);color:#000;font-size:12px;font-weight:600">✓ Pago</button>
+          <button class="btn btn-sm" onclick="openPatientDetail(${p.id})" style="background:var(--bg3);color:var(--text2);font-size:11px">Ver ficha</button>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  // ── OUTROS ATENDIMENTOS do mês ──
+  const outrosMes=outrosAtendimentos.filter(o=>o.mesSel===mesSel);
+  const outrosList=document.getElementById('outros-list');
+  const outrosEmpty=document.getElementById('outros-empty');
+  if(!outrosMes.length){outrosList.innerHTML='';outrosEmpty.style.display='block';}
+  else{
+    outrosEmpty.style.display='none';
+    outrosList.innerHTML=outrosMes.map(o=>`
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border)">
+        <div>
+          <div style="font-size:14px;font-weight:500">${o.desc}</div>
+          <div style="font-size:11px;color:var(--text3);font-family:var(--mono);margin-top:3px">${o.nome?o.nome+' · ':''}${o.data||''} · ${o.forma||'PIX'}${o.obs?' · '+o.obs:''}</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px">
+          <span style="color:var(--green);font-weight:600;font-size:14px">R$ ${Number(o.valor).toLocaleString('pt-BR',{minimumFractionDigits:2})}</span>
+          <button onclick="recEditarOutros('${o.id}')" style="background:none;border:none;color:var(--text3);cursor:pointer;font-size:16px" title="Editar">✎</button>
+          <button onclick="recExcluirOutros('${o.id}')" style="background:none;border:none;color:var(--red);cursor:pointer;font-size:16px" title="Excluir">×</button>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  // ── RESUMO DO MÊS ──
+  const totalPagos=pagsDoMes.reduce((s,p)=>s+Number(p.valor),0);
+  const totalOutros=outrosMes.reduce((s,o)=>s+Number(o.valor),0);
+  const totalGeral=totalPagos+totalOutros;
+  document.getElementById('rec-resumo').innerHTML=`
+    <div style="background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:16px 20px">
+      <div style="font-size:11px;color:var(--text3);font-family:var(--mono);letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px">Total Recebido</div>
+      <div style="font-size:24px;font-weight:700;color:var(--green)">R$ ${totalGeral.toLocaleString('pt-BR',{minimumFractionDigits:2})}</div>
+      <div style="font-size:11px;color:var(--text3);margin-top:4px">${mesNome}</div>
     </div>
-  `).join('');
+    <div style="background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:16px 20px">
+      <div style="font-size:11px;color:var(--text3);font-family:var(--mono);letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px">Mensalidades</div>
+      <div style="font-size:22px;font-weight:600;color:var(--accent)">R$ ${totalPagos.toLocaleString('pt-BR',{minimumFractionDigits:2})}</div>
+      <div style="font-size:11px;color:var(--text3);margin-top:4px">${pagsDoMes.length} pagamento(s)</div>
+    </div>
+    <div style="background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:16px 20px">
+      <div style="font-size:11px;color:var(--text3);font-family:var(--mono);letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px">Outros Atend.</div>
+      <div style="font-size:22px;font-weight:600;color:var(--accent-lt)">R$ ${totalOutros.toLocaleString('pt-BR',{minimumFractionDigits:2})}</div>
+      <div style="font-size:11px;color:var(--text3);margin-top:4px">${outrosMes.length} registro(s)</div>
+    </div>
+    <div style="background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:16px 20px">
+      <div style="font-size:11px;color:var(--text3);font-family:var(--mono);letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px">Pendentes</div>
+      <div style="font-size:22px;font-weight:600;color:var(--warn)">${pendentes.length}</div>
+      <div style="font-size:11px;color:var(--text3);margin-top:4px">paciente(s)</div>
+    </div>
+  `;
+}
+
+function recMarcarPago(pacId){
+  const p=pacientes.find(x=>x.id===pacId);
+  if(!p)return;
+  if(!confirm(`Confirmar pagamento de ${p.nome}?\nValor: R$ ${(p.valor||160).toLocaleString('pt-BR',{minimumFractionDigits:2})}`))return;
+  p.pago=true;
+  const now=new Date();
+  const mes=String(now.getMonth()+1).padStart(2,'0')+'/'+now.getFullYear();
+  pagamentos.push({
+    id:Date.now(),pacId:p.id,nome:p.nome,
+    valor:p.valor||160,
+    mes,data:now.toLocaleDateString('pt-BR'),recibo:'Sim'
+  });
+  saveState();renderPayments();renderDashboard();
+  showToast(`✓ ${p.nome} marcado como pago`);
+}
+
+// ── OUTROS ATENDIMENTOS ──
+function recAbrirOutros(id){
+  const now=new Date();
+  document.getElementById('outros-desc').value='';
+  document.getElementById('outros-valor').value='';
+  document.getElementById('outros-data').value=now.toISOString().split('T')[0];
+  document.getElementById('outros-nome').value='';
+  document.getElementById('outros-forma').value='PIX';
+  document.getElementById('outros-obs').value='';
+  document.getElementById('outros-edit-id').textContent='';
+  if(id){
+    const o=outrosAtendimentos.find(x=>x.id===id);
+    if(o){
+      document.getElementById('outros-desc').value=o.desc||'';
+      document.getElementById('outros-valor').value=o.valor||'';
+      document.getElementById('outros-data').value=o.dataISO||'';
+      document.getElementById('outros-nome').value=o.nome||'';
+      document.getElementById('outros-forma').value=o.forma||'PIX';
+      document.getElementById('outros-obs').value=o.obs||'';
+      document.getElementById('outros-edit-id').textContent=id;
+    }
+  }
+  document.getElementById('modal-outros').style.display='flex';
+}
+function recEditarOutros(id){recAbrirOutros(id);}
+function recExcluirOutros(id){
+  if(!confirm('Excluir este registro?'))return;
+  outrosAtendimentos=outrosAtendimentos.filter(o=>o.id!==id);
+  saveState();renderPayments();showToast('Registro excluído');
+}
+function recSalvarOutros(){
+  const desc=document.getElementById('outros-desc').value.trim();
+  const valor=parseFloat(document.getElementById('outros-valor').value);
+  if(!desc||isNaN(valor)||valor<=0){showToast('Preencha descrição e valor','var(--red)');return;}
+  const dataISO=document.getElementById('outros-data').value;
+  const data=dataISO?new Date(dataISO+'T12:00').toLocaleDateString('pt-BR'):'';
+  const nome=document.getElementById('outros-nome').value.trim();
+  const forma=document.getElementById('outros-forma').value;
+  const obs=document.getElementById('outros-obs').value.trim();
+  const mesSel=recGetMesSel();
+  const editId=document.getElementById('outros-edit-id').textContent;
+  if(editId){
+    const idx=outrosAtendimentos.findIndex(o=>o.id===editId);
+    if(idx>=0)outrosAtendimentos[idx]={...outrosAtendimentos[idx],desc,valor,dataISO,data,nome,forma,obs,mesSel};
+  }else{
+    outrosAtendimentos.push({id:'o'+Date.now(),desc,valor,dataISO,data,nome,forma,obs,mesSel});
+  }
+  saveState();closeModal('modal-outros');renderPayments();
+  showToast('Registro salvo!');
+}
+
+// ── LEITURA PIX ──
+async function recLerPix(input){
+  const file=input.files[0];if(!file)return;
+  const preview=document.getElementById('pix-preview');
+  const imgEl=document.getElementById('pix-img-preview');
+  const statusEl=document.getElementById('pix-status');
+  const resultEl=document.getElementById('pix-resultado');
+  resultEl.style.display='none';
+  preview.style.display='block';
+  const reader=new FileReader();
+  reader.onload=async(e)=>{
+    imgEl.src=e.target.result;
+    statusEl.style.display='block';
+    statusEl.textContent='⏳ Analisando imagem com IA...';
+    try{
+      const base64=e.target.result.split(',')[1];
+      const mime=file.type||'image/jpeg';
+      const url='https://biomovelab-proxy.dryurikopke.workers.dev';
+      const payload={
+        model:'claude-opus-4-5',max_tokens:600,
+        messages:[{role:'user',content:[
+          {type:'image',source:{type:'base64',media_type:mime,data:base64}},
+          {type:'text',text:'Analise este comprovante de PIX ou transferência bancária. Extraia APENAS: nome do pagador (remetente), valor transferido em reais, data da transação. Responda SOMENTE em JSON com as chaves: nome, valor (número sem R$), data (DD/MM/AAAA). Se não conseguir identificar algum campo, deixe como string vazia.'}
+        ]}]
+      };
+      const resp=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json','x-api-key':'via-proxy'},body:JSON.stringify(payload)});
+      const json=await resp.json();
+      if(json.error)throw new Error(json.error.message||'Erro da API');
+      const text=json.content?.[0]?.text||'';
+      const match=text.match(/\{[\s\S]*?\}/);
+      if(!match)throw new Error('IA não identificou os dados');
+      const dados=JSON.parse(match[0]);
+      document.getElementById('pix-nome').value=dados.nome||'';
+      document.getElementById('pix-valor').value=dados.valor||'';
+      document.getElementById('pix-data').value=dados.data||new Date().toLocaleDateString('pt-BR');
+      document.getElementById('pix-desc').value='Mensalidade';
+      statusEl.textContent='✓ Dados identificados pela IA. Confirme antes de registrar.';
+      statusEl.style.color='var(--green)';
+      resultEl.style.display='block';
+    }catch(err){
+      statusEl.textContent='⚠ '+err.message+'. Preencha manualmente abaixo.';
+      statusEl.style.color='var(--warn)';
+      document.getElementById('pix-nome').value='';
+      document.getElementById('pix-valor').value='';
+      document.getElementById('pix-data').value=new Date().toLocaleDateString('pt-BR');
+      document.getElementById('pix-desc').value='Mensalidade';
+      resultEl.style.display='block';
+    }
+  };
+  reader.readAsDataURL(file);
+}
+
+function recConfirmarPix(){
+  const nome=document.getElementById('pix-nome').value.trim();
+  const valor=parseFloat(document.getElementById('pix-valor').value);
+  const data=document.getElementById('pix-data').value.trim();
+  const desc=document.getElementById('pix-desc').value.trim();
+  if(!nome||isNaN(valor)||valor<=0){showToast('Preencha nome e valor','var(--red)');return;}
+  const now=new Date();
+  const mes=String(now.getMonth()+1).padStart(2,'0')+'/'+now.getFullYear();
+  // Tenta vincular ao paciente
+  const nomeLower=nome.toLowerCase();
+  const pac=pacientes.find(p=>p.nome.toLowerCase().includes(nomeLower)||nomeLower.includes(p.nome.toLowerCase().split(' ')[0]));
+  if(pac){
+    pac.pago=true;
+    pagamentos.push({id:Date.now(),pacId:pac.id,nome:pac.nome,valor,mes,data:data||now.toLocaleDateString('pt-BR'),recibo:'PIX'});
+  }else{
+    pagamentos.push({id:Date.now(),pacId:null,nome,valor,mes,data:data||now.toLocaleDateString('pt-BR'),recibo:'PIX'});
+  }
+  saveState();recCancelarPix();renderPayments();renderDashboard();
+  showToast(`✓ PIX de ${nome} registrado${pac?' — vinculado a '+pac.nome:''}`);
+}
+
+function recCancelarPix(){
+  document.getElementById('pix-preview').style.display='none';
+  document.getElementById('pix-status').style.display='none';
+  document.getElementById('pix-resultado').style.display='none';
+  document.getElementById('pix-img-input').value='';
+}
+
+// ── GERAR PDF DE RECEITA ──
+async function recGerarPDF(){
+  const mesSel=recGetMesSel();
+  const [anoS,mesS]=mesSel.split('-');
+  const mesesNome=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+  const mesNome=mesesNome[parseInt(mesS)-1]+' '+anoS;
+
+  const pagsDoMes=pagamentos.filter(pg=>{
+    if(!pg.mes)return false;
+    if(pg.mes===mesSel)return true;
+    const partes=pg.mes.split('/');
+    if(partes.length===2){const m=partes[0].padStart(2,'0'),a=partes[1];return `${a}-${m}`===mesSel;}
+    return false;
+  });
+  const outrosMes=outrosAtendimentos.filter(o=>o.mesSel===mesSel);
+  const totalPagos=pagsDoMes.reduce((s,p)=>s+Number(p.valor),0);
+  const totalOutros=outrosMes.reduce((s,o)=>s+Number(o.valor),0);
+  const totalGeral=totalPagos+totalOutros;
+
+  const linhasPags=pagsDoMes.map((pg,i)=>`
+    <tr style="${i%2?'background:#111':''}" >
+      <td style="padding:8px 10px">${pg.nome}</td>
+      <td style="padding:8px 10px">${pg.data||'—'}</td>
+      <td style="padding:8px 10px">Mensalidade</td>
+      <td style="padding:8px 10px;text-align:right;color:#6DAF7A;font-weight:600">R$ ${Number(pg.valor).toLocaleString('pt-BR',{minimumFractionDigits:2})}</td>
+    </tr>`).join('');
+  const linhasOutros=outrosMes.map((o,i)=>`
+    <tr style="${(pagsDoMes.length+i)%2?'background:#111':''}">
+      <td style="padding:8px 10px">${o.nome||'—'}</td>
+      <td style="padding:8px 10px">${o.data||'—'}</td>
+      <td style="padding:8px 10px">${o.desc}</td>
+      <td style="padding:8px 10px;text-align:right;color:#E8C97A;font-weight:600">R$ ${Number(o.valor).toLocaleString('pt-BR',{minimumFractionDigits:2})}</td>
+    </tr>`).join('');
+
+  const html=`<!DOCTYPE html><html><head><meta charset="utf-8">
+  <style>
+    body{font-family:Arial,sans-serif;background:#080808;color:#F0EDE8;margin:0;padding:40px}
+    h1{font-size:22px;color:#C5A050;margin:0 0 4px}
+    .sub{font-size:13px;color:#8A8070;margin-bottom:28px}
+    table{width:100%;border-collapse:collapse;margin-bottom:24px}
+    th{background:#1E1E1E;color:#C5A050;font-size:11px;text-transform:uppercase;letter-spacing:.08em;padding:10px;text-align:left;border-bottom:1px solid #333}
+    tr{border-bottom:1px solid #1A1A1A}
+    .sec{font-size:11px;color:#8A8070;text-transform:uppercase;letter-spacing:.1em;margin:24px 0 10px;border-top:1px solid #222;padding-top:16px}
+    .total-box{background:#1E1E1E;border:1px solid #333;border-radius:10px;padding:20px;margin-top:16px;display:flex;justify-content:space-between;align-items:center}
+    .total-label{font-size:13px;color:#8A8070}
+    .total-val{font-size:28px;font-weight:700;color:#6DAF7A}
+    .footer{margin-top:40px;font-size:11px;color:#3A3530;text-align:center}
+  </style></head><body>
+  <h1>BioMoveLab · Relatório de Receitas</h1>
+  <div class="sub">Período: ${mesNome} · Gerado em ${new Date().toLocaleDateString('pt-BR')} às ${new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})}</div>
+  ${pagsDoMes.length?`<div class="sec">Mensalidades Recebidas</div>
+  <table><thead><tr><th>Paciente</th><th>Data</th><th>Descrição</th><th style="text-align:right">Valor</th></tr></thead>
+  <tbody>${linhasPags}</tbody></table>`:''}
+  ${outrosMes.length?`<div class="sec">Outros Atendimentos</div>
+  <table><thead><tr><th>Cliente</th><th>Data</th><th>Serviço</th><th style="text-align:right">Valor</th></tr></thead>
+  <tbody>${linhasOutros}</tbody></table>`:''}
+  <div class="total-box">
+    <div>
+      <div class="total-label">Total do Período</div>
+      <div style="font-size:12px;color:#555;margin-top:4px">Mensalidades: R$ ${totalPagos.toLocaleString('pt-BR',{minimumFractionDigits:2})} · Outros: R$ ${totalOutros.toLocaleString('pt-BR',{minimumFractionDigits:2})}</div>
+    </div>
+    <div class="total-val">R$ ${totalGeral.toLocaleString('pt-BR',{minimumFractionDigits:2})}</div>
+  </div>
+  <div class="footer">BioMoveLab · Dr. Yuri Kopke · documento gerado automaticamente</div>
+  </body></html>`;
+
+  const blob=new Blob([html],{type:'text/html'});
+  const url=URL.createObjectURL(blob);
+  const w=window.open(url,'_blank');
+  if(!w){
+    const a=document.createElement('a');
+    a.href=url;a.download=`receitas-${mesNome.replace(' ','-')}.html`;
+    a.click();
+  }
+  setTimeout(()=>URL.revokeObjectURL(url),5000);
+  showToast('PDF aberto em nova aba — use Ctrl+P para imprimir');
 }
 
 // ============================================================
@@ -4001,7 +4185,8 @@ function exportJSON(){
     version: 'biomovelab_v1',
     pacientes,
     pagamentos,
-    relatoriosCount
+    relatoriosCount,
+    outrosAtendimentos
   };
   const filename = `biomovelab-backup-${new Date().toISOString().slice(0,10)}.json`;
   triggerDownload(JSON.stringify(data, null, 2), filename, 'application/json');
@@ -4024,6 +4209,7 @@ function importBackupFile(input){
       if(!ok){ input.value=''; return; }
       pacientes = data.pacientes||[];
       pagamentos = data.pagamentos||[];
+      outrosAtendimentos = data.outrosAtendimentos||[];
       relatoriosCount = data.relatoriosCount||0;
       closeModal('modal-export');
       showSyncStatus('⏳ restaurando no Firebase…','warn');
@@ -4036,6 +4222,59 @@ function importBackupFile(input){
     input.value='';
   };
   reader.readAsText(file);
+}
+
+function exportarPlanilhaExcel(){
+  // Gera XLSX real usando o formato SpreadsheetML (XML) que o Excel abre nativamente
+  const cols = ['Nome','Data de Nascimento','CPF','Telefone','CEP','Queixa Principal'];
+  const rows = pacientes.map(p=>[
+    p.nome||'',
+    p.nasc ? new Date(p.nasc+'T12:00').toLocaleDateString('pt-BR') : (p.nascimento||''),
+    p.cpf||'',
+    p.telefone||'',
+    p.cep||'',
+    p.queixa||''
+  ]);
+
+  // Escapa caracteres XML
+  const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+
+  const headerCells = cols.map((c,i)=>{
+    const col = String.fromCharCode(65+i);
+    return `<Cell ss:StyleID="header"><Data ss:Type="String">${esc(c)}</Data></Cell>`;
+  }).join('');
+
+  const dataRows = rows.map(row=>{
+    const cells = row.map(v=>`<Cell><Data ss:Type="String">${esc(v)}</Data></Cell>`).join('');
+    return `<Row>${cells}</Row>`;
+  }).join('\n');
+
+  const xml = `<?xml version="1.0" encoding="UTF-8"?>
+<?mso-application progid="Excel.Sheet"?>
+<Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet"
+ xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet">
+ <Styles>
+  <Style ss:ID="header">
+   <Font ss:Bold="1" ss:Color="#9A7A38"/>
+   <Interior ss:Color="#1E1E1E" ss:Pattern="Solid"/>
+  </Style>
+ </Styles>
+ <Worksheet ss:Name="Pacientes">
+  <Table>
+   <Row>${headerCells}</Row>
+${dataRows}
+  </Table>
+ </Worksheet>
+</Workbook>`;
+
+  const blob = new Blob([xml], {type:'application/vnd.ms-excel;charset=utf-8'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `pacientes-biomovelab-${new Date().toISOString().slice(0,10)}.xls`;
+  a.click();
+  setTimeout(()=>URL.revokeObjectURL(url), 3000);
+  showToast(`✓ Planilha Excel com ${pacientes.length} pacientes baixada!`);
 }
 
 function exportCSV(){
@@ -4390,496 +4629,7 @@ body::before {
 // INIT — loadState() já cuida de renderDashboard e renderPatients
 // ============================================================
 </script>
-<script type="module">
-/* BiomeK — MediaPipe via CDN */
-import { FilesetResolver, PoseLandmarker } from "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/vision_bundle.mjs";
-window.__bk_mp = { FilesetResolver, PoseLandmarker };
-window.dispatchEvent(new Event("bk-mp-ready"));
-</script>
 
-<script>
-/* BiomeK IIFE — integrado ao BioMoveLab */
-(function(){
-"use strict";
-const $bk = id => document.getElementById("bk-" + id);
-// Espera o container existir no DOM antes de inicializar
-function bkInit(){
-  const viewEl = $bk("view");
-  if (!viewEl) return; // container não renderizado ainda
-  const ctx = viewEl.getContext("2d");
-  const video = $bk("vid");
-  const VIS = 0.5;
-  const COL = { E: "#FF4D6D", D: "#2BF5A6", C: "#C5A050" };
-  const SIDE = {
-    E: { ear:7, sh:11, el:13, wr:15, hip:23, kn:25, an:27, heel:29, toe:31 },
-    D: { ear:8, sh:12, el:14, wr:16, hip:24, kn:26, an:28, heel:30, toe:32 }
-  };
-  const SIDE_NAME = { E:"Esquerdo", D:"Direito" };
-  const clamp = (v,a,b) => Math.min(b, Math.max(a, v));
-  const deg = r => r * 180 / Math.PI;
-  const okp = (P, ...ids) => ids.every(i => P[i] && P[i].v >= VIS);
-  const mid = (a,b) => ({ x:(a.x+b.x)/2, y:(a.y+b.y)/2, v:Math.min(a.v,b.v) });
-  function vang(v1x,v1y,v2x,v2y){ const d = Math.hypot(v1x,v1y)*Math.hypot(v2x,v2y); if(!d) return null; return deg(Math.acos(clamp((v1x*v2x+v1y*v2y)/d,-1,1))); }
-  function inc(a,b,c){ return vang(a.x-b.x,a.y-b.y,c.x-b.x,c.y-b.y); }
-  function fromVertical(a,b){ return vang(b.x-a.x,b.y-a.y,0,-1); }
-  function fromHorizontal(a,b){ return deg(Math.atan2(Math.abs(b.y-a.y), Math.abs(b.x-a.x))); }
-
-  const METRICS = [];
-  const BASES = {};
-  function addBase(b){ BASES[b.base] = b; }
-  function bilateral(def){
-    addBase({ ...def, bilateral:true });
-    for (const s of ["E","D"]) METRICS.push({ ...def, key:`${def.base}_${s}`, side:s, fn:P => def.fn(P, SIDE[s]), arc: def.arc ? def.arc(SIDE[s]) : null });
-  }
-  function central(def){ addBase({ ...def, bilateral:false }); METRICS.push({ ...def, key:def.base, side:"C" }); }
-
-  bilateral({ base:"ombro", label:"Ombro", sub:{ sag:"flexão / extensão (tronco–braço)", front:"abdução (tronco–braço)" }, planes:["sag","front"],
-    fn:(P,s) => okp(P,s.hip,s.sh,s.el) ? inc(P[s.hip],P[s.sh],P[s.el]) : null, arc:s => [s.hip,s.sh,s.el], ref:{ max:180, label:"0–180°" } });
-  bilateral({ base:"cotovelo", label:"Cotovelo", sub:{ sag:"flexão", front:"flexão aparente" }, planes:["sag","front"],
-    fn:(P,s) => okp(P,s.sh,s.el,s.wr) ? 180 - inc(P[s.sh],P[s.el],P[s.wr]) : null, arc:s => [s.sh,s.el,s.wr], ref:{ max:150, label:"0–150°" } });
-  bilateral({ base:"quadril", label:"Quadril", sub:{ sag:"flexão" }, planes:["sag"],
-    fn:(P,s) => okp(P,s.sh,s.hip,s.kn) ? 180 - inc(P[s.sh],P[s.hip],P[s.kn]) : null, arc:s => [s.sh,s.hip,s.kn], ref:{ max:120, label:"0–120°" } });
-  bilateral({ base:"joelho", label:"Joelho", sub:{ sag:"flexão" }, planes:["sag"],
-    fn:(P,s) => okp(P,s.hip,s.kn,s.an) ? 180 - inc(P[s.hip],P[s.kn],P[s.an]) : null, arc:s => [s.hip,s.kn,s.an], ref:{ max:135, label:"0–135°" } });
-  bilateral({ base:"tornozelo", label:"Tornozelo", sub:{ sag:"dorsiflexão (+) / plantiflexão (−)" }, planes:["sag"],
-    fn:(P,s) => { if(!okp(P,s.kn,s.an,s.heel,s.toe)) return null; const a=P[s.an],k=P[s.kn],h=P[s.heel],t=P[s.toe]; const i = vang(k.x-a.x,k.y-a.y,t.x-h.x,t.y-h.y); return i==null?null:90 - i; },
-    arc:s => [s.kn,s.an,s.toe], ref:{ max:20, min:-50, label:"DF 20° · PF 50°" } });
-  bilateral({ base:"fppa", label:"Joelho frontal", sub:{ front:"ângulo de projeção (FPPA): valgo + / varo −" }, planes:["front"],
-    fn:(P,s) => { if(!okp(P,s.hip,s.kn,s.an,23,24)) return null; const h=P[s.hip],k=P[s.kn],a=P[s.an]; const dev = 180 - inc(h,k,a); const midX=(P[23].x+P[24].x)/2; const lineX = Math.abs(a.y-h.y)<1 ? h.x : h.x + (a.x-h.x)*(k.y-h.y)/(a.y-h.y); return Math.abs(k.x-midX) < Math.abs(lineX-midX) ? dev : -dev; },
-    arc:s => [s.hip,s.kn,s.an], ref:{ max:12, label:"valgo ≤ 12°" } });
-  central({ base:"tronco", label:"Tronco", sub:{ sag:"inclinação anterior/posterior vs vertical", front:"inclinação lateral vs vertical" }, planes:["sag","front"],
-    fn:P => { const t = trunkPts(P); return t ? fromVertical(t.hip,t.sh) : null; }, ref:null });
-  central({ base:"cabeca", label:"Cabeça", sub:{ sag:"anteriorização (orelha–ombro vs vertical)" }, planes:["sag"],
-    fn:P => { const s = ["E","D"].map(k=>SIDE[k]).filter(s=>okp(P,s.ear,s.sh)).sort((a,b)=>(P[b.ear].v+P[b.sh].v)-(P[a.ear].v+P[a.sh].v))[0]; return s ? fromVertical(P[s.sh],P[s.ear]) : null; }, ref:null });
-  central({ base:"pelve", label:"Pelve", sub:{ front:"obliquidade vs horizontal" }, planes:["front"],
-    fn:P => okp(P,23,24) ? fromHorizontal(P[23],P[24]) : null, ref:{ max:5, label:"≤ 5°" } });
-  central({ base:"escap", label:"Cintura escapular", sub:{ front:"inclinação vs horizontal" }, planes:["front"],
-    fn:P => okp(P,11,12) ? fromHorizontal(P[11],P[12]) : null, ref:{ max:5, label:"≤ 5°" } });
-
-  const POINTS = [
-    [8,"Orelha D","d",52,20],[7,"Orelha E","e",68,20],
-    ["CS","Centro escapular","c",60,48],[12,"Ombro D","d",40,50],[11,"Ombro E","e",80,50],
-    [14,"Cotovelo D","d",33,84],[13,"Cotovelo E","e",87,84],[16,"Punho D","d",27,116],[15,"Punho E","e",93,116],
-    ["CP","Centro pélvico","c",60,112],[24,"Quadril D","d",48,112],[23,"Quadril E","e",72,112],
-    [26,"Joelho D","d",47,156],[25,"Joelho E","e",73,156],[28,"Tornozelo D","d",46,196],[27,"Tornozelo E","e",74,196],
-    [30,"Calcanhar D","d",50,210],[29,"Calcanhar E","e",70,210],[32,"Ponta do pé D","d",38,214],[31,"Ponta do pé E","e",82,214]
-  ];
-  const GROUPS = [
-    ["Cabeça",[7,8]], ["Cintura escapular",[11,12]], ["Eixo do tronco",["CS","CP"]], ["Pelve",[23,24]],
-    ["Membro sup. esquerdo",[13,15]], ["Membro sup. direito",[14,16]],
-    ["Membro inf. esquerdo",[25,27,29,31]], ["Membro inf. direito",[26,28,30,32]]
-  ];
-  const MAP_BONES = [[8,7],[12,11],[12,14],[14,16],[11,13],[13,15],[12,24],[11,23],[24,23],[24,26],[26,28],[28,30],[28,32],[23,25],[25,27],[27,29],[27,31],["CS","CP"]];
-  let bkHidden = new Set();
-  try { const sv = JSON.parse(localStorage.getItem("biomek.hidden")||"[]"); bkHidden = new Set(sv.map(v=>typeof v==="string"&&/^\d+$/.test(v)?+v:v)); } catch {}
-  const shown = i => !bkHidden.has(i);
-  const NEED = { ombro:s=>[s.hip,s.sh,s.el], cotovelo:s=>[s.sh,s.el,s.wr], quadril:s=>[s.sh,s.hip,s.kn], joelho:s=>[s.hip,s.kn,s.an], tornozelo:s=>[s.kn,s.an,s.heel,s.toe], fppa:s=>[s.hip,s.kn,s.an] };
-  const NEED_C = { tronco:["CS","CP"], pelve:[23,24], escap:[11,12] };
-  function metricShown(m){ if (m.base==="cabeca") return (shown(7)&&shown(11))||(shown(8)&&shown(12)); if (m.side==="C") return NEED_C[m.base].every(shown); return NEED[m.base](SIDE[m.side]).every(shown); }
-  function sidesOf(b){ return b.bilateral ? ["E","D"].filter(s=>metricShown(METRICS.find(m=>m.key===`${b.base}_${s}`))) : (metricShown(METRICS.find(m=>m.key===b.base))?["C"]:[]);}
-  function saveHidden(){ try { localStorage.setItem("biomek.hidden",JSON.stringify([...bkHidden])); } catch {} }
-  function buildPointsUI(){
-    const pos = Object.fromEntries(POINTS.map(p=>[p[0],p]));
-    const sil = `<path class="sil" d="M60 6c8 0 13 6 13 14s-5 15-13 15-13-7-13-15 5-14 13-14zM44 40h32c8 0 12 5 13 12l9 62c1 4-3 6-5 3l-10-50-4 34 3 8 2 46 1 44c0 5-9 5-9 0l-4-44-8-40-8 40-4 44c0 5-9 5-9 0l1-44 2-46 3-8-4-34-10 50c-2 3-6 1-5-3l9-62c1-7 5-12 13-12z"/>`;
-    const bones = MAP_BONES.map(([a,b])=>`<line class="bn" data-a="${a}" data-b="${b}" x1="${pos[a][3]}" y1="${pos[a][4]}" x2="${pos[b][3]}" y2="${pos[b][4]}"/>`).join("");
-    const pts = POINTS.map(([id,label,sd,x,y])=>{ const small=typeof id==="number"&&(id<9||id>28); const shape=sd==="c"?`<rect x="${x-4}" y="${y-4}" width="8" height="8" transform="rotate(45 ${x} ${y})"/>`:`<circle cx="${x}" cy="${y}" r="${small?3.6:5}"/>`; return `<g class="pt ${sd}" data-id="${id}" tabindex="0" role="checkbox" aria-label="${label}"><title>${label}</title>${shape}</g>`; }).join("");
-    $bk("bodymap").innerHTML = sil+bones+`<text x="14" y="222">D</text><text x="100" y="222">E</text>`+pts;
-    $bk("groups").innerHTML = GROUPS.map(([label],i)=>`<button type="button" class="bk-gbtn" data-g="${i}">${label}</button>`).join("");
-    refreshPointsUI();
-  }
-  function refreshPointsUI(){
-    const idOf=el=>{const v=el.dataset.id;return /^\d+$/.test(v)?+v:v;};
-    document.querySelectorAll("#bk-bodymap .pt").forEach(g=>{const on=shown(idOf(g));g.classList.toggle("on",on);g.setAttribute("aria-checked",on);});
-    document.querySelectorAll("#bk-bodymap .bn").forEach(l=>{const a=/^\d+$/.test(l.dataset.a)?+l.dataset.a:l.dataset.a,b=/^\d+$/.test(l.dataset.b)?+l.dataset.b:l.dataset.b;l.classList.toggle("on",shown(a)&&shown(b));});
-    document.querySelectorAll("#bk-groups .bk-gbtn").forEach(bt=>{const ids=GROUPS[+bt.dataset.g][1],n=ids.filter(shown).length;bt.setAttribute("aria-pressed",n===ids.length?"true":n===0?"false":"mixed");});
-    $bk("ptsCount").textContent = `${POINTS.filter(p=>shown(p[0])).length}/${POINTS.length} visíveis`;
-  }
-  function visibilityChanged(){ saveHidden();refreshPointsUI();render(bkCurrent);updatePanel(bkCurrent);if(bkCache){buildReport();drawChart();} }
-  function togglePoint(id){ bkHidden.has(id)?bkHidden.delete(id):bkHidden.add(id);visibilityChanged(); }
-  function trunkPts(P){ if(okp(P,11,12,23,24)) return {sh:mid(P[11],P[12]),hip:mid(P[23],P[24])}; for(const k of ["D","E"]){const s=SIDE[k];if(okp(P,s.sh,s.hip)) return {sh:P[s.sh],hip:P[s.hip]};} return null; }
-  function computeValues(P){ const o={};for(const m of METRICS){const v=m.fn(P);o[m.key]=(v==null||!isFinite(v))?null:v;}return o; }
-
-  let plane="sag", W=1280, H=720;
-  let hasVideo=false,bkPose=null,poseReady=null,busy=false,analyzing=false,cancelReq=false;
-  let bkCurrent=null, bkCache=null, cacheHz=15, pending=null;
-
-  function exampleFrame(){
-    const P=Array.from({length:33},()=>({x:0,y:0,v:0}));
-    const set=(i,x,y,v=0.98)=>P[i]={x:x+200,y,v};
-    set(0,742,236);set(8,700,226);set(12,650,292);set(14,750,318);set(16,858,300);
-    set(24,548,482);set(26,720,506);set(28,650,648);set(30,618,664);set(32,742,670);
-    const far=(iN,iF)=>set(iF,P[iN].x-214,P[iN].y-8,0.62);
-    far(8,7);far(12,11);far(14,13);far(16,15);far(24,23);far(26,25);far(28,27);far(30,29);far(32,31);
-    return {t:0,P,values:computeValues(P),example:true};
-  }
-  function drawExampleGround(){
-    const g=ctx.createRadialGradient(W*0.6,H*0.45,40,W*0.6,H*0.45,W*0.7);g.addColorStop(0,"#0C1A33");g.addColorStop(1,"#03060C");
-    ctx.fillStyle=g;ctx.fillRect(0,0,W,H);ctx.lineWidth=1;
-    for(let x=0;x<=W;x+=40){ctx.strokeStyle=x%200===0?"rgba(197,160,80,0.10)":"rgba(197,160,80,0.04)";ctx.beginPath();ctx.moveTo(x+.5,0);ctx.lineTo(x+.5,H);ctx.stroke();}
-    for(let y=0;y<=H;y+=40){ctx.strokeStyle=y%200===0?"rgba(197,160,80,0.10)":"rgba(197,160,80,0.04)";ctx.beginPath();ctx.moveTo(0,y+.5);ctx.lineTo(W,y+.5);ctx.stroke();}
-  }
-
-  const BONES=[[11,12,"C"],[23,24,"C"],[11,23,"E"],[12,24,"D"],[11,13,"E"],[13,15,"E"],[12,14,"D"],[14,16,"D"],[23,25,"E"],[25,27,"E"],[27,29,"E"],[29,31,"E"],[27,31,"E"],[24,26,"D"],[26,28,"D"],[28,30,"D"],[30,32,"D"],[28,32,"D"],[7,11,"E"],[8,12,"D"]];
-  const JOINTS=[11,12,13,14,15,16,23,24,25,26,27,28],SMALL=[7,8,29,30,31,32];
-  const sideOf=i=>(i%2?"E":"D");
-
-  function render(frame){
-    if(hasVideo) ctx.drawImage(video,0,0,W,H); else drawExampleGround();
-    if(frame&&frame.P) drawOverlay(frame);
-  }
-  function drawOverlay(f){
-    const P=f.P,r=Math.max(4,Math.min(W,H)/95),lw=Math.max(2,r*0.45);
-    const vis=i=>P[i]&&P[i].v>=VIS&&shown(i);
-    const alpha=i=>P[i].v>=0.75?1:0.55;
-    if($bk("cSkel").checked){
-      ctx.lineCap="round";
-      for(const [a,b,s] of BONES){if(!vis(a)||!vis(b))continue;ctx.globalAlpha=Math.min(alpha(a),alpha(b))*0.95;ctx.strokeStyle=COL[s];ctx.lineWidth=s==="C"?lw*0.7:lw;ctx.shadowColor=COL[s];ctx.shadowBlur=r*1.6;ctx.beginPath();ctx.moveTo(P[a].x,P[a].y);ctx.lineTo(P[b].x,P[b].y);ctx.stroke();}
-      ctx.globalAlpha=1;ctx.shadowBlur=0;
-    }
-    if($bk("cAng").checked) drawAngles(f,r);
-    const t=trunkPts(P);
-    if(t&&okp(P,11,12,23,24)){if(shown("CS")) drawCenterMarker(t.sh,r*0.8);if(shown("CP")) drawCenterMarker(t.hip,r*0.8);}
-    for(const i of SMALL) if(vis(i)) drawMarker(P[i],r*0.6,COL[sideOf(i)],alpha(i));
-    for(const i of JOINTS) if(vis(i)) drawMarker(P[i],r,COL[sideOf(i)],alpha(i));
-  }
-  function drawMarker(p,r,color,a){
-    ctx.globalAlpha=a;ctx.shadowColor=color;ctx.shadowBlur=r*2;
-    ctx.beginPath();ctx.arc(p.x,p.y,r,0,Math.PI*2);ctx.fillStyle="rgba(4,8,16,0.85)";ctx.fill();
-    ctx.lineWidth=Math.max(1.5,r*0.3);ctx.strokeStyle=color;if(p.fix)ctx.setLineDash([r*0.5,r*0.4]);ctx.stroke();ctx.setLineDash([]);
-    ctx.shadowBlur=0;
-    if(p.man){ctx.beginPath();ctx.arc(p.x,p.y,r*1.55,0,Math.PI*2);ctx.lineWidth=Math.max(1.5,r*0.22);ctx.strokeStyle="#FFFFFF";ctx.shadowColor="#FFFFFF";ctx.shadowBlur=r;ctx.stroke();ctx.shadowBlur=0;}
-    ctx.beginPath();ctx.arc(p.x,p.y,Math.max(1.6,r*0.34),0,Math.PI*2);ctx.fillStyle="#F2FAFF";ctx.fill();ctx.globalAlpha=1;
-  }
-  function drawCenterMarker(p,r){
-    ctx.save();ctx.translate(p.x,p.y);ctx.rotate(Math.PI/4);ctx.shadowColor=COL.C;ctx.shadowBlur=r*2;
-    ctx.fillStyle="rgba(4,8,16,0.85)";ctx.fillRect(-r,-r,2*r,2*r);ctx.strokeStyle=COL.C;ctx.lineWidth=Math.max(1.5,r*0.3);ctx.strokeRect(-r,-r,2*r,2*r);
-    ctx.shadowBlur=0;ctx.fillStyle="#F2FAFF";ctx.fillRect(-r*0.3,-r*0.3,r*0.6,r*0.6);ctx.restore();
-  }
-  function pillLabel(x,y,text,color){
-    const fs=Math.max(12,Math.round(Math.min(W,H)/40));
-    ctx.font=`700 ${fs}px "JetBrains Mono",ui-monospace,monospace`;
-    const w=ctx.measureText(text).width+fs*0.8,h=fs*1.45;
-    x=clamp(x,w/2+2,W-w/2-2);y=clamp(y,h/2+2,H-h/2-2);
-    ctx.fillStyle="rgba(4,8,16,0.88)";roundRect(x-w/2,y-h/2,w,h,4);ctx.fill();
-    ctx.shadowColor=color;ctx.shadowBlur=8;ctx.strokeStyle=color;ctx.lineWidth=1.5;ctx.stroke();ctx.shadowBlur=0;
-    ctx.fillStyle="#FFFFFF";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(text,x,y+1);
-  }
-  function roundRect(x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();}
-  function drawAngles(f,r){
-    const P=f.P;
-    for(const m of METRICS){
-      if(!m.planes.includes(plane)||!m.arc||!metricShown(m))continue;
-      const v=f.values[m.key];if(v==null)continue;
-      const[ia,ib,ic]=m.arc,a=P[ia],b=P[ib],c=P[ic];
-      const a1=Math.atan2(a.y-b.y,a.x-b.x),a2=Math.atan2(c.y-b.y,c.x-b.x);
-      let d=a2-a1;while(d>Math.PI)d-=2*Math.PI;while(d<-Math.PI)d+=2*Math.PI;
-      const R=r*3.6,col=COL[m.side];
-      ctx.beginPath();ctx.moveTo(b.x,b.y);ctx.arc(b.x,b.y,R,a1,a1+d,d<0);ctx.closePath();
-      ctx.globalAlpha=0.28;ctx.fillStyle=col;ctx.fill();ctx.globalAlpha=1;
-      ctx.beginPath();ctx.arc(b.x,b.y,R,a1,a1+d,d<0);ctx.strokeStyle=col;ctx.lineWidth=2;ctx.stroke();
-      const bis=a1+d/2,off=R+r*3.2;
-      pillLabel(b.x+Math.cos(bis)*off,b.y+Math.sin(bis)*off,`${fmt(v)}°`,col);
-    }
-  }
-  const fmt=v=>(v==null?"—":(Math.round(v)).toString().replace("-","−"));
-
-  function planeBases(){ return Object.values(BASES).filter(b=>b.planes.includes(plane)&&sidesOf(b).length); }
-  function gaugePct(b,v){ if(v==null)return 0; if(b.base==="tornozelo")return v>=0?v/20:-v/50; if(b.base==="fppa")return Math.abs(v)/20; if(b.ref&&b.ref.max)return Math.abs(v)/b.ref.max; return Math.abs(v)/90; }
-  function updatePanel(f){
-    const cell=(b,k,cls)=>{const m=METRICS.find(x=>x.key===k);if(!metricShown(m))return`<div class="bk-val off"><b>oculto</b></div>`;const v=f&&f.values?f.values[k]:null;return`<div class="bk-val ${cls}${v==null?" na":""}"><b>${v==null?"—":fmt(v)+"°"}</b><span class="bk-gauge"><i style="--p:${Math.round(clamp(gaugePct(b,v),0,1)*100)}%"></i></span></div>`;};
-    const rows=planeBases().map(b=>{const name=`<div class="nm">${b.label}<small>${b.sub[plane]}</small></div>`;if(b.bilateral)return`<div class="bk-trow">${name}${cell(b,b.base+"_E","e")}${cell(b,b.base+"_D","d")}</div>`;return`<div class="bk-trow central">${name}${cell(b,b.base,"c")}</div>`;});
-    $bk("liveBody").innerHTML=rows.join("")||`<p class="bk-hint">Nenhuma medida possível com os pontos exibidos.</p>`;
-    const n=f&&f.P?POINTS.filter(([id])=>typeof id==="number"&&shown(id)&&f.P[id]&&f.P[id].v>=VIS).length:0;
-    const hn=$bk("hudN");if(hn)hn.textContent=String(n).padStart(2,"0");
-  }
-
-  function setStatus(s,text){const c=$bk("status");c.dataset.s=s;c.lastElementChild.textContent=text;}
-  const MODEL_FILES={heavy:["pose_landmarker_heavy.part1.wasm","pose_landmarker_heavy.part2.wasm","pose_landmarker_heavy.part3.wasm"],full:["pose_landmarker_full.task.wasm"],lite:["pose_landmarker_lite.task.wasm"]};
-  const MODEL_LABEL={heavy:"máxima precisão",full:"completo",lite:"leve"};
-  let landmarker=null,engineKind=null,filesetP=null,resetP=null,mpTs=0,delegateUsed="";
-  function mpModule(){ if(window.__bk_mp)return Promise.resolve(window.__bk_mp); return new Promise((res,rej)=>{window.addEventListener("bk-mp-ready",()=>res(window.__bk_mp),{once:true});setTimeout(()=>rej(new Error("módulo de visão não carregou")),25000);}); }
-  async function fetchModel(kind){
-    const parts=await Promise.all(MODEL_FILES[kind].map(f=>fetch(new URL(f,document.baseURI)).then(r=>{if(!r.ok)throw new Error(`${f}: ${r.status}`);return r.arrayBuffer();})));
-    const out=new Uint8Array(parts.reduce((a,b)=>a+b.byteLength,0));let o=0;for(const b of parts){out.set(new Uint8Array(b),o);o+=b.byteLength;}return out;
-  }
-  function ensurePose(){
-    const kind=$bk("model").value;
-    if(poseReady&&engineKind===kind)return poseReady;
-    engineKind=kind;setStatus("loading",`Motor de pose: carregando modelo ${MODEL_LABEL[kind]}…`);
-    poseReady=(async()=>{
-      const{FilesetResolver,PoseLandmarker}=await mpModule();
-      if(!filesetP)filesetP=FilesetResolver.forVisionTasks(new URL("wasm",document.baseURI).href);
-      const fileset=await filesetP,buf=await fetchModel(kind);
-      if(landmarker){try{landmarker.close();}catch{}landmarker=null;}
-      const opts=d=>({baseOptions:{modelAssetBuffer:buf.slice(),delegate:d},runningMode:"VIDEO",numPoses:1,minPoseDetectionConfidence:0.5,minPosePresenceConfidence:0.5,minTrackingConfidence:0.6,outputSegmentationMasks:false});
-      try{landmarker=await PoseLandmarker.createFromOptions(fileset,opts("GPU"));delegateUsed="GPU";}
-      catch(e){console.warn("GPU indisponível, usando CPU",e);landmarker=await PoseLandmarker.createFromOptions(fileset,opts("CPU"));delegateUsed="CPU";}
-      resetP=null;setStatus("ready",`Motor de pose: online · ${MODEL_LABEL[kind]} · ${delegateUsed}`);
-    })().catch(e=>{console.error(e);setStatus("error","Falha ao iniciar o motor de pose");poseReady=null;engineKind=null;throw e;});
-    return poseReady;
-  }
-  function resetTracker(){if(!landmarker)return;const lm=landmarker;resetP=(async()=>{try{await lm.setOptions({runningMode:"IMAGE"});await lm.setOptions({runningMode:"VIDEO"});}catch(e){console.warn(e);}})();}
-  async function detect(){
-    await ensurePose();if(resetP){await resetP;resetP=null;}
-    if(!video.videoWidth||video.readyState<2)return null;
-    mpTs=Math.max(mpTs+1,Math.round(performance.now()));
-    const r=landmarker.detectForVideo(video,mpTs);return r&&r.landmarks&&r.landmarks[0]?r.landmarks[0]:null;
-  }
-  function frameFromLm(lm,t){
-    if(!lm)return{t,P:null,values:{}};
-    const hasVis=lm.some(p=>p.visibility>0);
-    const P=lm.map(p=>({x:p.x*W,y:p.y*H,v:hasVis?p.visibility:1}));
-    return{t,P,values:computeValues(P)};
-  }
-  function cachedAt(t){
-    if(!bkCache||!bkCache.length)return null;
-    let lo=0,hi=bkCache.length-1;
-    while(lo<hi){const m=(lo+hi)>>1;if(bkCache[m].t<t)lo=m+1;else hi=m;}
-    const a=bkCache[Math.max(0,lo-1)],b=bkCache[lo];
-    return Math.abs(a.t-t)<Math.abs(b.t-t)?a:b;
-  }
-  async function refreshStill(){
-    if(!hasVideo)return;const t=video.currentTime;
-    if(bkCache){bkCurrent=cachedAt(t);render(bkCurrent);updatePanel(bkCurrent);drawChart();return;}
-    if(busy)return;busy=true;
-    try{const lm=await detect();bkCurrent=frameFromLm(lm,t);}catch(e){console.error(e);}
-    busy=false;render(bkCurrent);updatePanel(bkCurrent);
-  }
-
-  const hasRVFC="requestVideoFrameCallback" in HTMLVideoElement.prototype;
-  function schedule(){hasRVFC?video.requestVideoFrameCallback(tick):requestAnimationFrame(tick);}
-  function tick(){
-    if(video.paused||video.ended||analyzing)return;
-    const t=video.currentTime;
-    if(bkCache){bkCurrent=cachedAt(t);render(bkCurrent);updatePanel(bkCurrent);drawChart();}
-    else if(!busy){busy=true;detect().then(lm=>{bkCurrent=frameFromLm(lm,t);updatePanel(bkCurrent);}).catch(e=>console.error(e)).finally(()=>{busy=false;});render(bkCurrent);}
-    else render(bkCurrent);
-    updateTime();schedule();
-  }
-  function updateTime(){
-    const d=video.duration||0,t=video.currentTime||0;
-    $bk("time").textContent=`${mmss(t)} / ${mmss(d)}`;$bk("hudT").textContent=mmss(t);
-    if(d)$bk("seek").value=Math.round(t/d*1000);
-  }
-  const mmss=s=>{const m=Math.floor(s/60),r=s-m*60;return`${String(m).padStart(2,"0")}:${r.toFixed(2).padStart(5,"0")}`;};
-  function setPlayIcon(){$bk("playIcon").innerHTML=video.paused?'<path d="M4 2l10 6-10 6z"/>':'<path d="M3 2h4v12H3zM9 2h4v12H9z"/>';$bk("play").setAttribute("aria-label",video.paused?"Reproduzir":"Pausar");}
-  function togglePlay(){if(!hasVideo||analyzing)return;if(bkCorrecting){setBkCorrecting(false);updateCorrUI();}if(video.paused){if(video.ended)video.currentTime=0;if(!bkCache)resetTracker();video.play();}else video.pause();}
-  function step(dir){if(!hasVideo||analyzing||bkDrag)return;video.pause();const dt=1/(bkCache?cacheHz:30);video.currentTime=clamp(video.currentTime+dir*dt,0,video.duration||0);}
-
-  function loadFile(file){
-    if(!file||!file.type.startsWith("video")){bkToast("Selecione um arquivo de vídeo.");return;}
-    if(video.src)URL.revokeObjectURL(video.src);
-    bkCache=null;bkCurrent=null;$bk("report").hidden=true;bkAnchors.clear();bkAnchorLog=[];setBkCorrecting(false);updateCorrUI();
-    video.src=URL.createObjectURL(file);video.load();
-    $bk("tag").textContent=file.name;$bk("tag").dataset.name=file.name;
-    ensurePose().catch(e=>{console.error(e);bkToast("O detector de pose não carregou. Recarregue a página.");});
-  }
-  video.addEventListener("loadedmetadata",()=>{W=video.videoWidth||1280;H=video.videoHeight||720;viewEl.width=W;viewEl.height=H;sizeView();hasVideo=true;$bk("drop").hidden=true;$bk("liveHint").textContent="Prévia";for(const id of ["play","back","fwd","seek","analyze"])$bk(id).disabled=false;updateTime();});
-  video.addEventListener("loadeddata",()=>{resetTracker();refreshStill();});
-  video.addEventListener("seeked",()=>{if(analyzing)return;if(!bkCache)resetTracker();updateTime();if(video.paused)refreshStill();});
-  video.addEventListener("play",()=>{setPlayIcon();schedule();});
-  video.addEventListener("pause",()=>{setPlayIcon();updateTime();refreshStill();});
-  video.addEventListener("ended",setPlayIcon);
-  video.addEventListener("error",()=>bkToast("Não foi possível abrir este vídeo. Tente MP4 (H.264)."));
-  function sizeView(){viewEl.style.width=`min(100%, calc(68vh * ${W/H}))`;}
-
-  function seekTo(t){return new Promise(res=>{let done=false;const fin=()=>{if(done)return;done=true;video.removeEventListener("seeked",fin);res();};video.addEventListener("seeked",fin);video.currentTime=t;setTimeout(fin,2000);});}
-  async function analyzeAll(){
-    if(!hasVideo)return;if(analyzing){cancelReq=true;return;}
-    analyzing=true;cancelReq=false;video.pause();
-    const btn=$bk("analyze");btn.textContent="Cancelar análise";btn.classList.remove("primary");btn.classList.add("danger");$bk("scan").hidden=false;$bk("liveHint").textContent="Analisando";
-    for(const id of ["play","back","fwd","seek"])$bk(id).disabled=true;
-    const hz=+$bk("hz").value,dur=video.duration,N=Math.max(1,Math.floor(dur*hz));
-    const prog=$bk("prog"),bar=prog.firstElementChild;prog.hidden=false;bar.style.width="0";
-    const frames=[];
-    try{
-      await ensurePose();resetTracker();setBkCorrecting(false);
-      for(let i=0;i<N;i++){
-        if(cancelReq)break;const t=Math.min(i/hz,dur-0.001);await seekTo(t);
-        const lm=await detect();const f=frameFromLm(lm,t);f.rawP=f.P;frames.push(f);
-        bkCurrent=f;render(f);updatePanel(f);bar.style.width=`${((i+1)/N*100).toFixed(1)}%`;
-        $bk("time").textContent=`${mmss(t)} / ${mmss(dur)}`;$bk("hudT").textContent=mmss(t);$bk("seek").value=Math.round(t/dur*1000);
-      }
-    }catch(e){console.error(e);bkToast("A análise foi interrompida.");}
-    analyzing=false;prog.hidden=true;
-    btn.textContent="Analisar vídeo completo";btn.classList.add("primary");btn.classList.remove("danger");$bk("scan").hidden=true;$bk("liveHint").textContent=bkCache?liveLabel():"Prévia";
-    for(const id of ["play","back","fwd","seek"])$bk(id).disabled=false;
-    if(!cancelReq&&frames.length){bkCache=frames;cacheHz=hz;bkAnchors.clear();bkAnchorLog=[];processCache();bkCurrent=cachedAt(video.currentTime);render(bkCurrent);updatePanel(bkCurrent);updateCorrUI();$bk("liveHint").textContent=liveLabel();buildReport();$bk("report").hidden=false;drawChart();}
-    else if(cancelReq)bkToast("Análise cancelada.");
-  }
-
-  let bkAnchors=new Map(),bkAnchorLog=[],procStats={fixed:0,total:0};
-  const TRACK_IDS=[0,7,8,11,12,13,14,15,16,23,24,25,26,27,28,29,30,31,32];
-  const SEG_SAG=[[23,25],[24,26],[25,27],[26,28],[11,23],[12,24],[11,13],[12,14],[13,15],[14,16],[29,31],[30,32]];
-  const SEG_FRONT=[[23,24],[11,12]];
-  const liveLabel=()=>$bk("cFilt").checked?"Corrigido":"Bruto";
-  const anchorCount=()=>[...bkAnchors.values()].reduce((a,m)=>a+m.size,0);
-  function median(a){const s=[...a].sort((x,y)=>x-y),n=s.length;return n?(n%2?s[(n-1)/2]:(s[n/2-1]+s[n/2])/2):NaN;}
-  function blankP(){return Array.from({length:33},()=>({x:0,y:0,v:0}));}
-  function butterLow(xs,fc,fs){
-    const n=xs.length;if(n<7)return xs.slice();
-    const wc=Math.tan(Math.PI*fc/fs),k1=Math.SQRT2*wc,k2=wc*wc,d=1+k1+k2;
-    const a0=k2/d,a1=2*a0,a2=a0,b1=2*(k2-1)/d,b2=(1-k1+k2)/d;
-    const pad=Math.min(n-1,Math.max(6,Math.round(1.5*fs/fc)));
-    const ext=[];for(let i=pad;i>0;i--)ext.push(2*xs[0]-xs[i]);for(const v of xs)ext.push(v);for(let i=n-2;i>=n-1-pad;i--)ext.push(2*xs[n-1]-xs[i]);
-    const pass=arr=>{const out=new Array(arr.length);let x1=arr[0],x2=arr[0],y1=arr[0],y2=arr[0];for(let i=0;i<arr.length;i++){const x=arr[i],y=a0*x+a1*x1+a2*x2-b1*y1-b2*y2;x2=x1;x1=x;y2=y1;y1=y;out[i]=y;}return out;};
-    const y=pass(pass(ext).reverse()).reverse();return y.slice(pad,pad+n);
-  }
-  function processCache(){
-    if(!bkCache)return;const N=bkCache.length,hz=cacheHz,diag=Math.hypot(W,H);
-    for(const f of bkCache)f.P=f.rawP?f.rawP.map(p=>({x:p.x,y:p.y,v:p.v})):null;
-    let fixed=0,total=0;
-    for(const f of bkCache)if(f.rawP)for(const i of TRACK_IDS)if(f.rawP[i].v>=VIS)total++;
-    if($bk("cFilt").checked&&N>=5){
-      const ok=(k,i)=>bkCache[k].P&&bkCache[k].P[i].v>=VIS&&!bkCache[k].P[i].bad;
-      const segs=plane==="sag"?SEG_SAG:SEG_FRONT,tol=plane==="sag"?0.16:0.15;
-      const badSegs=bkCache.map(()=>[]);
-      for(const[a,b]of segs){
-        const L=bkCache.map((f,k)=>ok(k,a)&&ok(k,b)?Math.hypot(f.P[a].x-f.P[b].x,f.P[a].y-f.P[b].y):null);
-        const vals=L.filter(v=>v!=null);if(vals.length<5)continue;const med=median(vals);
-        L.forEach((l,k)=>{if(l!=null&&Math.abs(l-med)/med>tol)badSegs[k].push([a,b]);});
-      }
-      badSegs.forEach((list,k)=>{if(!list.length)return;const P=bkCache[k].P,cnt={};for(const[a,b]of list){cnt[a]=(cnt[a]||0)+1;cnt[b]=(cnt[b]||0)+1;}for(const[a,b]of list){if(P[a].bad||P[b].bad)continue;const pick=cnt[a]!==cnt[b]?(cnt[a]>cnt[b]?a:b):(P[a].v<=P[b].v?a:b);P[pick].bad=true;}});
-      const kw=Math.max(2,Math.round(0.2*hz)),minT=0.012*diag;
-      for(const i of TRACK_IDS)for(const c of["x","y"]){const s=bkCache.map((f,k)=>ok(k,i)?f.P[i][c]:null);for(let k=0;k<N;k++){if(s[k]==null)continue;const win=[];for(let j=Math.max(0,k-kw);j<=Math.min(N-1,k+kw);j++)if(s[j]!=null)win.push(s[j]);if(win.length<4)continue;const m=median(win),mad=1.4826*median(win.map(v=>Math.abs(v-m)));if(Math.abs(s[k]-m)>Math.max(3*mad,minT))bkCache[k].P[i].bad=true;}}
-      const maxGap=Math.max(2,Math.round(0.5*hz));
-      for(const i of TRACK_IDS){let last=-1;for(let k=0;k<N;k++){if(!ok(k,i))continue;if(last>=0&&k-last>1&&k-last-1<=maxGap){const A=bkCache[last].P[i],B=bkCache[k].P[i];for(let j=last+1;j<k;j++){const f=bkCache[j];if(!f.P)f.P=blankP();const u=(j-last)/(k-last);f.P[i]={x:A.x+(B.x-A.x)*u,y:A.y+(B.y-A.y)*u,v:Math.min(A.v,B.v),fix:true};fixed++;}}last=k;}}
-      for(const f of bkCache)if(f.P)for(const i of TRACK_IDS)if(f.P[i].bad){f.P[i].v=0;fixed++;}
-      const fc=Math.min(6,0.3*hz);
-      for(const i of TRACK_IDS){let k=0;while(k<N){if(!(bkCache[k].P&&bkCache[k].P[i].v>=VIS)){k++;continue;}let e=k;while(e+1<N&&bkCache[e+1].P&&bkCache[e+1].P[i].v>=VIS)e++;if(e-k+1>=7){const xs=[],ys=[];for(let j=k;j<=e;j++){xs.push(bkCache[j].P[i].x);ys.push(bkCache[j].P[i].y);}const fx=butterLow(xs,fc,hz),fy=butterLow(ys,fc,hz);for(let j=k;j<=e;j++){bkCache[j].P[i].x=fx[j-k];bkCache[j].P[i].y=fy[j-k];}}k=e+1;}}
-    }
-    applyAnchors();
-    for(const f of bkCache)f.values=f.P?computeValues(f.P):{};
-    procStats={fixed,total};
-  }
-  function applyAnchors(){
-    const N=bkCache.length,fade=Math.max(2,Math.round(1.0*cacheHz)),span=Math.round(4*cacheHz);
-    for(const[id,m]of bkAnchors){const ks=[...m.keys()].sort((a,b)=>a-b);if(!ks.length)continue;const off=ks.map(k=>{const a=m.get(k),p=bkCache[k].P&&bkCache[k].P[id];return p&&p.v>=VIS?{dx:a.x-p.x,dy:a.y-p.y}:null;});let ip=-1;for(let n=0;n<N;n++){while(ip+1<ks.length&&ks[ip+1]<=n)ip++;const f=bkCache[n];if(ip>=0&&ks[ip]===n){if(!f.P)f.P=blankP();f.P[id]={...m.get(n),v:1,man:true};continue;}const p=f.P&&f.P[id];if(!p||p.v<VIS)continue;const inx=ip+1<ks.length?ip+1:-1;const O0=ip>=0?off[ip]:null,O1=inx>=0?off[inx]:null;let dx=0,dy=0;if(O0&&O1&&ks[inx]-ks[ip]<=span){const u=(n-ks[ip])/(ks[inx]-ks[ip]);dx=O0.dx+(O1.dx-O0.dx)*u;dy=O0.dy+(O1.dy-O0.dy)*u;}else{const w0=O0?Math.max(0,1-(n-ks[ip])/fade):0,w1=O1?Math.max(0,1-(ks[inx]-n)/fade):0;if(w0>=w1&&w0>0){dx=O0.dx*w0;dy=O0.dy*w0;}else if(w1>0){dx=O1.dx*w1;dy=O1.dy*w1;}}if(dx||dy)f.P[id]={...p,x:p.x+dx,y:p.y+dy};}}
-  }
-  function reprocess(){processCache();bkCurrent=cachedAt(video.currentTime);render(bkCurrent);updatePanel(bkCurrent);buildReport();drawChart();updateCorrUI();$bk("liveHint").textContent=liveLabel();}
-
-  let bkCorrecting=false,bkDrag=null;
-  const DRAG_IDS=[7,8,11,12,13,14,15,16,23,24,25,26,27,28,29,30,31,32];
-  function setBkCorrecting(on){bkCorrecting=!!on&&!!bkCache;$bk("corrBtn").setAttribute("aria-pressed",bkCorrecting);$bk("stage").classList.toggle("correcting",bkCorrecting);if(bkCorrecting){video.pause();$bk("tag").textContent="Modo correção · arraste um marcador";}else if(hasVideo&&$bk("tag").textContent.startsWith("Modo correção"))$bk("tag").textContent=$bk("tag").dataset.name||"Vídeo";viewEl.style.cursor="";if(bkCurrent)render(bkCurrent);}
-  function updateCorrUI(){const n=anchorCount();$bk("corrBtn").disabled=!bkCache;$bk("corrUndo").disabled=!bkAnchorLog.length;$bk("corrClear").disabled=!n;$bk("corrN").textContent=n?`· ${n}`:"";}
-  function canvasPt(e){const r=viewEl.getBoundingClientRect();return{x:(e.clientX-r.left)*W/r.width,y:(e.clientY-r.top)*H/r.height};}
-  function nearestMarker(pt){if(!bkCurrent||!bkCurrent.P)return null;let best=null,bd=Math.max(4,Math.min(W,H)/95)*3.2;for(const i of DRAG_IDS){const p=bkCurrent.P[i];if(!p||p.v<VIS||!shown(i))continue;const d=Math.hypot(p.x-pt.x,p.y-pt.y);if(d<bd){bd=d;best=i;}}return best;}
-  viewEl.addEventListener("pointerdown",e=>{if(!bkCorrecting||!bkCache||!bkCurrent)return;const id=nearestMarker(canvasPt(e));if(id==null)return;e.preventDefault();viewEl.setPointerCapture(e.pointerId);bkDrag={id,k:bkCache.indexOf(bkCurrent)};viewEl.style.cursor="grabbing";});
-  viewEl.addEventListener("pointermove",e=>{if(!bkCorrecting)return;const pt=canvasPt(e);if(bkDrag){bkCurrent.P[bkDrag.id]={...bkCurrent.P[bkDrag.id],x:clamp(pt.x,0,W),y:clamp(pt.y,0,H),v:1,man:true};bkCurrent.values=computeValues(bkCurrent.P);render(bkCurrent);updatePanel(bkCurrent);return;}viewEl.style.cursor=nearestMarker(pt)!=null?"grab":"crosshair";});
-  function endDrag(e,commit){if(!bkDrag)return;const{id,k}=bkDrag;bkDrag=null;viewEl.style.cursor="";if(commit&&k>=0){const pt=canvasPt(e);if(!bkAnchors.has(id))bkAnchors.set(id,new Map());const m=bkAnchors.get(id);bkAnchorLog.push({id,k,prev:m.get(k)||null});m.set(k,{x:clamp(pt.x,0,W),y:clamp(pt.y,0,H)});}reprocess();}
-  viewEl.addEventListener("pointerup",e=>endDrag(e,true));viewEl.addEventListener("pointercancel",e=>endDrag(e,false));
-  $bk("corrBtn").onclick=()=>{setBkCorrecting(!bkCorrecting);updateCorrUI();};
-  $bk("corrUndo").onclick=()=>{const l=bkAnchorLog.pop();if(!l)return;const m=bkAnchors.get(l.id);if(l.prev)m.set(l.k,l.prev);else m.delete(l.k);reprocess();};
-  $bk("corrClear").onclick=()=>{bkAnchors.clear();bkAnchorLog=[];reprocess();};
-
-  function stats(key){const pts=bkCache.filter(f=>f.values[key]!=null);if(!pts.length)return null;let min=pts[0],max=pts[0],sum=0;for(const f of pts){const v=f.values[key];if(v<min.values[key])min=f;if(v>max.values[key])max=f;sum+=v;}return{n:pts.length,cov:pts.length/bkCache.length,min:min.values[key],tMin:min.t,max:max.values[key],tMax:max.t,mean:sum/pts.length,amp:max.values[key]-min.values[key]};}
-  function nearSide(){let e=0,d=0;for(const f of bkCache){if(!f.P)continue;for(const k of["sh","hip","kn","an"]){e+=f.P[SIDE.E[k]].v;d+=f.P[SIDE.D[k]].v;}}return d>=e?"D":"E";}
-  let reportText="";
-  function buildReport(){
-    const S={};for(const m of METRICS)if(m.planes.includes(plane)&&metricShown(m))S[m.key]=stats(m.key);
-    const valid=bkCache.filter(f=>f.P).length,dur=video.duration;const near=plane==="sag"?nearSide():null;
-    const kpi=(l,v,u="")=>`<div class="bk-kpi"><span class="bk-lbl">${l}</span><b>${v}${u?`<em>${u}</em>`:""}</b></div>`;
-    $bk("meta").innerHTML=[kpi("Plano",plane==="sag"?"Sagital":"Frontal"),kpi("Duração",dur.toFixed(2).replace(".",","),"s"),kpi("Amostragem",cacheHz,"Hz"),kpi("Detecção",Math.round(valid/bkCache.length*100),"%"),kpi("Medidas",Object.keys(S).length),near?kpi("Lado à câmera",SIDE_NAME[near]):""].join("");
-    const rows=[];
-    for(const b of planeBases()){const sides=sidesOf(b);sides.forEach((s,i)=>{const key=b.bilateral?`${b.base}_${s}`:b.base,st=S[key];const first=i===0?`<td rowspan="${sides.length}">${b.label}<small>${b.sub[plane]}</small></td>`:"";const lado=s==="C"?"—":`<span class="bk-dot ${s.toLowerCase()}"></span>${s==="E"?"Esq.":"Dir."}`;if(!st){rows.push(`<tr>${first}<td>${lado}</td><td colspan="7" style="text-align:left;color:var(--bk-muted)">Não visível</td></tr>`);return;}rows.push(`<tr>${first}<td>${lado}</td><td><button class="bk-seek" type="button" data-t="${st.tMin}">${fmt(st.min)}°</button></td><td><button class="bk-seek" type="button" data-t="${st.tMax}">${fmt(st.max)}°</button></td><td>${Math.round(st.amp)}°</td><td>${fmt(st.mean)}°</td><td>${b.ref?b.ref.label:"—"}</td><td>—</td><td>${Math.round(st.cov*100)}%</td></tr>`);});}
-    $bk("rtBody").innerHTML=rows.join("");
-    const F=[];const add=(sev,text)=>F.push({sev,text});
-    if(valid/bkCache.length<0.6)add("warn",`Pose encontrada em apenas ${Math.round(valid/bkCache.length*100)}% dos quadros.`);
-    if(near)add("info",`Filmagem com o lado ${SIDE_NAME[near].toLowerCase()} voltado à câmera.`);
-    F.sort((a,b)=>({crit:0,warn:1,info:2})[a.sev]-({crit:0,warn:1,info:2})[b.sev]);
-    const SEV={crit:"Alerta",warn:"Atenção",info:"Registro"};
-    $bk("findings").innerHTML=F.map(f=>`<li class="${f.sev}"><span class="bk-pill ${f.sev}">${SEV[f.sev]}</span><p>${f.text}</p></li>`).join("");
-    const sel=$bk("chartSel"),prev=sel.value;
-    sel.innerHTML=planeBases().map(b=>`<option value="${b.base}">${b.label}</option>`).join("");
-    const def=plane==="sag"?"joelho":"fppa";sel.value=[...sel.options].some(o=>o.value===prev)?prev:def;
-    const lines=[`AVALIAÇÃO BIOMECÂNICA — ${plane==="sag"?"plano sagital":"plano frontal"}`,"",...F.map(f=>`[${SEV[f.sev]}] ${f.text}`)];
-    reportText=lines.join("\n").replace(/−/g,"-");
-  }
-
-  function cssVar(n){return getComputedStyle($bk("view").closest("#view-biomek")||document.documentElement).getPropertyValue(n).trim();}
-  let chartGeom=null;
-  function drawChart(hoverX){
-    if(!bkCache||$bk("report").hidden)return;
-    const cv=$bk("chart"),dpr=window.devicePixelRatio||1,cw=cv.clientWidth,ch=cv.clientHeight;if(!cw)return;
-    if(cv.width!==Math.round(cw*dpr)){cv.width=Math.round(cw*dpr);cv.height=Math.round(ch*dpr);}
-    const c=cv.getContext("2d");c.setTransform(dpr,0,0,dpr,0,0);c.clearRect(0,0,cw,ch);
-    const b=BASES[$bk("chartSel").value];if(!b)return;
-    const keys=(b.bilateral?[[`${b.base}_E`,"#FF4D6D","E"],[`${b.base}_D`,"#2BF5A6","D"]]:[[b.base,"#C5A050",""]]).filter(([k])=>metricShown(METRICS.find(m=>m.key===k)));
-    let lo=Infinity,hi=-Infinity;for(const[k]of keys)for(const f of bkCache){const v=f.values[k];if(v!=null){lo=Math.min(lo,v);hi=Math.max(hi,v);}}
-    if(!isFinite(lo)){c.fillStyle="#7D8DAA";c.font="13px sans-serif";c.fillText("Sem dados visíveis.",12,24);return;}
-    const span=Math.max(10,hi-lo);const stepV=niceStep(span/4);lo=Math.floor((lo-span*0.08)/stepV)*stepV;hi=Math.ceil((hi+span*0.08)/stepV)*stepV;
-    const padL=44,padR=12,padT=12,padB=28,pw=cw-padL-padR,ph=ch-padT-padB,dur=video.duration||bkCache[bkCache.length-1].t||1;
-    const X=t=>padL+t/dur*pw,Y=v=>padT+(hi-v)/(hi-lo)*ph;chartGeom={padL,pw,dur};
-    c.font="11px monospace";c.textBaseline="middle";
-    for(let v=lo;v<=hi+1e-9;v+=stepV){c.strokeStyle="#1C2A45";c.lineWidth=1;c.beginPath();c.moveTo(padL,Math.round(Y(v))+.5);c.lineTo(padL+pw,Math.round(Y(v))+.5);c.stroke();c.fillStyle="#7D8DAA";c.textAlign="right";c.fillText(`${fmt(v)}°`,padL-6,Y(v));}
-    const tStep=niceStep(dur/6);c.textAlign="center";c.textBaseline="top";
-    for(let t=0;t<=dur+1e-9;t+=tStep){c.fillStyle="#7D8DAA";c.fillText(`${(Math.round(t*100)/100).toString().replace(".",",")} s`,clamp(X(t),padL+14,padL+pw-14),padT+ph+8);}
-    for(const[k,col]of keys){c.strokeStyle=col;c.lineWidth=2;c.lineJoin="round";c.shadowColor=col;c.shadowBlur=8;c.beginPath();let pen=false;for(const f of bkCache){const v=f.values[k];if(v==null){pen=false;continue;}if(!pen){c.moveTo(X(f.t),Y(v));pen=true;}else c.lineTo(X(f.t),Y(v));}c.stroke();c.shadowBlur=0;}
-    const tNow=hoverX!=null?clamp((hoverX-padL)/pw*dur,0,dur):video.currentTime;
-    c.strokeStyle="#C5A050";c.lineWidth=1;c.beginPath();c.moveTo(X(tNow)+.5,padT);c.lineTo(X(tNow)+.5,padT+ph);c.stroke();
-  }
-  function niceStep(raw){const p=Math.pow(10,Math.floor(Math.log10(raw))),n=raw/p;return(n<1.5?1:n<3?2:n<7?5:10)*p;}
-
-  let bkToastTimer;
-  function bkToast(msg){const t=$bk("toast");t.textContent=msg;t.hidden=false;clearTimeout(bkToastTimer);bkToastTimer=setTimeout(()=>t.hidden=true,2600);}
-  async function copy(text,label){try{await navigator.clipboard.writeText(text);bkToast(`${label} copiado.`);$bk("copybox").hidden=true;}catch{const box=$bk("copybox");box.hidden=false;box.value=text;box.focus();box.select();bkToast("Selecionado — use Ctrl+C / ⌘C.");}}
-  function csv(){const ms=METRICS.filter(m=>m.planes.includes(plane)&&metricShown(m));const head=["tempo_s",...ms.map(m=>m.key)].join(";");return[head,...bkCache.map(f=>[f.t.toFixed(3),...ms.map(m=>f.values[m.key]==null?"":f.values[m.key].toFixed(1))].join(";").replace(/\./g,","))].join("\n");}
-
-  $bk("pick").onclick=()=>$bk("file").click();
-  $bk("file").onchange=e=>loadFile(e.target.files[0]);
-  const bkStageEl=$bk("stage");
-  bkStageEl.addEventListener("dragover",e=>{e.preventDefault();bkStageEl.classList.add("dragging");});
-  bkStageEl.addEventListener("dragleave",()=>bkStageEl.classList.remove("dragging"));
-  bkStageEl.addEventListener("drop",e=>{e.preventDefault();bkStageEl.classList.remove("dragging");loadFile(e.dataTransfer.files[0]);});
-  $bk("play").onclick=togglePlay;$bk("back").onclick=()=>step(-1);$bk("fwd").onclick=()=>step(1);
-  $bk("seek").oninput=e=>{if(video.duration)video.currentTime=e.target.value/1000*video.duration;};
-  $bk("speed").onchange=e=>video.playbackRate=+e.target.value;
-  $bk("analyze").onclick=analyzeAll;
-  $bk("model").onchange=()=>{if(hasVideo)ensurePose().then(()=>{if(!bkCache)refreshStill();}).catch(()=>bkToast("Não foi possível carregar este modelo."));};
-  $bk("cFilt").onchange=()=>{if(bkCache)reprocess();};
-  $bk("cSkel").onchange=$bk("cAng").onchange=()=>render(bkCurrent);
-  function setPlane(p){plane=p;$bk("pSag").setAttribute("aria-pressed",p==="sag");$bk("pFro").setAttribute("aria-pressed",p==="front");if(bkCache)reprocess();else{render(bkCurrent);updatePanel(bkCurrent);}}
-  $bk("pSag").onclick=()=>setPlane("sag");$bk("pFro").onclick=()=>setPlane("front");
-  $bk("chartSel").onchange=()=>drawChart();
-  $bk("chart").addEventListener("mousemove",e=>drawChart(e.offsetX));
-  $bk("chart").addEventListener("mouseleave",()=>drawChart());
-  $bk("chart").addEventListener("click",e=>{if(!chartGeom||analyzing)return;video.pause();video.currentTime=clamp((e.offsetX-chartGeom.padL)/chartGeom.pw*chartGeom.dur,0,chartGeom.dur);});
-  $bk("rtBody").addEventListener("click",e=>{const b=e.target.closest("button.bk-seek");if(!b||analyzing)return;video.pause();video.currentTime=+b.dataset.t;bkStageEl.scrollIntoView({block:"center"});});
-  $bk("copyTxt").onclick=()=>copy(reportText,"Laudo");
-  $bk("copyCsv").onclick=()=>copy(csv(),"CSV");
-  $bk("bodymap").addEventListener("click",e=>{const g=e.target.closest(".pt");if(!g)return;const v=g.dataset.id;togglePoint(/^\d+$/.test(v)?+v:v);});
-  $bk("allOn").onclick=()=>{bkHidden.clear();visibilityChanged();};
-  $bk("allOff").onclick=()=>{POINTS.forEach(p=>bkHidden.add(p[0]));visibilityChanged();};
-  window.addEventListener("resize",()=>drawChart());
-
-  updateCorrUI();
-  buildPointsUI();
-  sizeView();
-  bkCurrent=exampleFrame();
-  render(bkCurrent);updatePanel(bkCurrent);
-  if(document.fonts)document.fonts.ready.then(()=>{if(!hasVideo)render(bkCurrent);});
-}
-
-// Initialize when BiomeK tab is activated (or now if already visible)
-function tryBkInit(){
-  const root = document.getElementById("biomek-root");
-  if(root && root.querySelector("#bk-view") && !window.__bkInitDone){
-    window.__bkInitDone = true;
-    bkInit();
-  }
-}
-
-// Listen for view switches  
-document.addEventListener("click", e => {
-  const item = e.target.closest(".sb-item[data-view='biomek']");
-  if(item) setTimeout(tryBkInit, 50);
-});
-
-// Also try immediately (in case the view is already active on load)
-document.addEventListener("DOMContentLoaded", () => setTimeout(tryBkInit, 100));
-
-})();
-</script>
 
 
 </body></html>
