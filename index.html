@@ -3394,13 +3394,17 @@ async function recGerarPDF(){
   const totalOutros=outrosMes.reduce((s,o)=>s+Number(o.valor),0);
   const totalGeral=totalPagos+totalOutros;
 
-  const linhasPags=pagsDoMes.map((pg,i)=>`
-    <tr style="${i%2?'background:#111':''}" >
+  const linhasPags=pagsDoMes.map((pg,i)=>{
+    const pac=pacientes.find(p=>p.id===pg.pacId||(p.nome&&p.nome.toLowerCase()===pg.nome.toLowerCase()));
+    const cpf=pac?.cpf||pg.cpf||'—';
+    return `<tr style="${i%2?'background:#111':''}">
       <td style="padding:8px 10px">${pg.nome}</td>
+      <td style="padding:8px 10px;font-family:monospace;font-size:12px;color:#C5A050">${cpf}</td>
       <td style="padding:8px 10px">${pg.data||'—'}</td>
       <td style="padding:8px 10px">Mensalidade</td>
       <td style="padding:8px 10px;text-align:right;color:#6DAF7A;font-weight:600">R$ ${Number(pg.valor).toLocaleString('pt-BR',{minimumFractionDigits:2})}</td>
-    </tr>`).join('');
+    </tr>`;
+  }).join('');
   const linhasOutros=outrosMes.map((o,i)=>`
     <tr style="${(pagsDoMes.length+i)%2?'background:#111':''}">
       <td style="padding:8px 10px">${o.nome||'—'}</td>
@@ -3426,7 +3430,7 @@ async function recGerarPDF(){
   <h1>BioMoveLab · Relatório de Receitas</h1>
   <div class="sub">Período: ${mesNome} · Gerado em ${new Date().toLocaleDateString('pt-BR')} às ${new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})}</div>
   ${pagsDoMes.length?`<div class="sec">Mensalidades Recebidas</div>
-  <table><thead><tr><th>Paciente</th><th>Data</th><th>Descrição</th><th style="text-align:right">Valor</th></tr></thead>
+  <table><thead><tr><th>Paciente</th><th>CPF</th><th>Data</th><th>Descrição</th><th style="text-align:right">Valor</th></tr></thead>
   <tbody>${linhasPags}</tbody></table>`:''}
   ${outrosMes.length?`<div class="sec">Outros Atendimentos</div>
   <table><thead><tr><th>Cliente</th><th>Data</th><th>Serviço</th><th style="text-align:right">Valor</th></tr></thead>
