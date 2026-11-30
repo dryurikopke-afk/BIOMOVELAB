@@ -2927,7 +2927,8 @@ Interprete clinicamente este ângulo (articulação provável, amplitude normal 
       body:JSON.stringify({model:'claude-opus-4-5',max_tokens:800,messages:[{role:'user',content:prompt}]})
     });
     const d=await resp.json();
-    const txt=d.content?.[0]?.text||'Erro na análise';
+    if(!resp.ok) throw new Error(d.error?.message||d.message||`HTTP ${resp.status}`);
+    const txt=d.content?.[0]?.text||'Sem resposta da API';
     const b=document.getElementById('gonio-bar');if(b)b.style.width='100%';
     document.getElementById('gonio-text').textContent=txt;
     if(p){p.goniometria=`${ang.toFixed(1)}° — ${txt}`;saveState();}
@@ -2970,7 +2971,8 @@ Base sua resposta em evidências científicas de 2021-2025.`;
       body:JSON.stringify({model:'claude-opus-4-5',max_tokens:1200,messages:[{role:'user',content:prompt}]})
     });
     const d=await resp.json();
-    const txt=d.content?.[0]?.text||'Erro';
+    if(!resp.ok) throw new Error(d.error?.message||d.message||`HTTP ${resp.status}`);
+    const txt=d.content?.[0]?.text||'Sem resposta da API';
     bar.style.width='100%';
     document.getElementById('detail-audio-result-text').textContent=txt;
     // Parse and fill fields
@@ -3031,11 +3033,16 @@ Use linguagem técnica e formal. Inclua referências a estudos relevantes.`;
       body:JSON.stringify({model:'claude-opus-4-5',max_tokens:3000,messages:[{role:'user',content:prompt}]})
     });
     const d=await resp.json();
-    const txt=d.content?.[0]?.text||'Erro ao gerar';
+    if(!resp.ok){
+      const msg=d.error?.message||d.message||JSON.stringify(d);
+      throw new Error(`API ${resp.status}: ${msg}`);
+    }
+    const txt=d.content?.[0]?.text;
+    if(!txt) throw new Error('Resposta vazia da API. Verifique a chave API e o Worker URL no Dashboard.');
     p.relatorio=txt;relatoriosCount++;saveState();
     area.innerHTML='<div class="report-block">'+txt+'</div>';
     showToast('Relatório gerado!');
-  }catch(e){area.innerHTML='<div style="color:var(--red);font-size:13px;padding:16px">Erro: '+e.message+'</div>';}
+  }catch(e){area.innerHTML='<div style="color:var(--red);font-size:13px;padding:16px;line-height:1.6"><strong>Erro ao gerar relatório</strong><br>'+e.message+'<br><br><span style="color:var(--text3);font-size:12px">Verifique se a Chave API e o Worker URL estão configurados corretamente no Dashboard.</span></div>';}
   btn.disabled=false;btn.innerHTML='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg> Gerar Relatório Cinesiológico-Funcional';
 }
 
