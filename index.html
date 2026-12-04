@@ -676,21 +676,6 @@ textarea.field-input{resize:vertical;min-height:80px;line-height:1.5}
             <div class="stat-sub">cadastrados</div>
           </div>
 
-          <div class="stat-card">
-            <div class="stat-label">Recebido no Mês</div>
-            <div class="stat-val" id="stat-recebido" style="color:var(--green)">R$0</div>
-            <div class="stat-sub" id="stat-recebido-sub">0 pagamento(s)</div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-label">Pendentes</div>
-            <div class="stat-val" id="stat-pendentes" style="color:var(--warn)">0</div>
-            <div class="stat-sub">sem pagamento</div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-label">Relatórios IA</div>
-            <div class="stat-val accent2" id="stat-relatorios">0</div>
-            <div class="stat-sub">gerados</div>
-          </div>
         </div>
         <!-- Ler Ficha Card -->
         <div style="background:linear-gradient(135deg,rgba(124,58,237,.1),rgba(0,229,204,.06));border:1px solid rgba(124,58,237,.25);border-radius:14px;padding:18px 20px;margin-bottom:16px;cursor:pointer" onclick="openFichaModal()">
@@ -1786,19 +1771,37 @@ async function saveState(){
   if(!db){ return; }
   try{
     showSyncStatus('⏳ sincronizando…','warn');
-    const batch = db.batch();
     const ref = db.collection('dados').doc('principal');
-    // Pacientes sem dados binários grandes (media.data pode ser base64 grande)
+    // Remove dados binários (base64) completamente antes de salvar no Firestore
+    // para não exceder o limite de 1 MB por documento
     const pacientesStrip = pacientes.map(p=>({
       ...p,
-      media: p.media.map(m=>({...m, data: m.data && m.data.length>500 ? m.data.substring(0,500)+'[truncado]' : m.data}))
+      media: (p.media||[]).map(m=>({
+        id: m.id, tipo: m.tipo, nome: m.nome, dataCriacao: m.dataCriacao
+        // 'data' (base64) é omitido propositalmente — fica só no localStorage
+      }))
     }));
-    batch.set(ref, {pacientes: pacientesStrip, pagamentos, relatoriosCount, outrosAtendimentos, updatedAt: firebase.firestore.FieldValue.serverTimestamp()});
-    await batch.commit();
+    // Verifica tamanho estimado antes de salvar
+    const payload = {pacientes: pacientesStrip, pagamentos, relatoriosCount, outrosAtendimentos, updatedAt: firebase.firestore.FieldValue.serverTimestamp()};
+    const payloadSize = JSON.stringify({pacientes: pacientesStrip, pagamentos, relatoriosCount, outrosAtendimentos}).length;
+    if(payloadSize > 900000){
+      // Documento ainda grande: salva pacientes em chunks separados
+      const CHUNK = 50;
+      const batch = db.batch();
+      batch.set(ref, {pagamentos, relatoriosCount, outrosAtendimentos, totalPacientes: pacientesStrip.length, updatedAt: firebase.firestore.FieldValue.serverTimestamp()});
+      for(let i=0;i<pacientesStrip.length;i+=CHUNK){
+        const chunkRef = db.collection('dados').doc(`pacientes_chunk_${Math.floor(i/CHUNK)}`);
+        batch.set(chunkRef, {pacientes: pacientesStrip.slice(i,i+CHUNK)});
+      }
+      await batch.commit();
+    } else {
+      await ref.set(payload);
+    }
     showSyncStatus('✓ sincronizado','ok');
   }catch(e){
-    console.warn('Firestore save error:', e);
+    console.warn('Firestore save error:', e.code, e.message);
     showSyncStatus('! erro ao sincronizar','err');
+    showToast('Erro Firebase: '+(e.message||e.code||'desconhecido'));
   }
 }
 
@@ -1824,7 +1827,28 @@ async function loadState(){
     const doc = await db.collection('dados').doc('principal').get();
     if(doc.exists){
       const d = doc.data();
-      pacientes = d.pacientes||[];
+      // Suporte a chunks: se 'pacientes' não está no doc principal, busca dos chunks
+      if(d.pacientes && d.pacientes.length > 0){
+        pacientes = d.pacientes;
+      } else if(d.totalPacientes > 0){
+        // Carrega dos chunks
+        const totalChunks = Math.ceil(d.totalPacientes / 50);
+        const chunkPromises = [];
+        for(let i=0;i<totalChunks;i++) chunkPromises.push(db.collection('dados').doc(`pacientes_chunk_${i}`).get());
+        const chunkDocs = await Promise.all(chunkPromises);
+        pacientes = chunkDocs.flatMap(c => c.exists ? (c.data().pacientes||[]) : []);
+      } else {
+        pacientes = [];
+      }
+      // Restaura dados de mídia (base64) do localStorage para os pacientes
+      try{
+        const saved=localStorage.getItem('biomovelab_v1');
+        if(saved){
+          const local=JSON.parse(saved);
+          const localMap=Object.fromEntries((local.pacientes||[]).map(p=>[p.id,p]));
+          pacientes=pacientes.map(p=>({...p, media: localMap[p.id]?.media||p.media||[]}));
+        }
+      }catch(e){}
       pagamentos = d.pagamentos||[];
       relatoriosCount = d.relatoriosCount||0;
       outrosAtendimentos = d.outrosAtendimentos||[];
@@ -2291,10 +2315,6 @@ function renderDashboard(){
   });
   const recebido=pags.reduce((s,p)=>s+p.valor,0);
   document.getElementById('stat-total').textContent=pacientes.length;
-  document.getElementById('stat-recebido').textContent='R$'+recebido.toLocaleString('pt-BR',{minimumFractionDigits:0});
-  document.getElementById('stat-recebido-sub').textContent=pags.length+' pagamento(s)';
-  document.getElementById('stat-pendentes').textContent=pacientes.filter(p=>!p.pago).length;
-  document.getElementById('stat-relatorios').textContent=relatoriosCount;
   renderAniversariantes();
   renderAgendaConsultorio();
 }
