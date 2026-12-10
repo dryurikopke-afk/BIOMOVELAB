@@ -855,6 +855,18 @@ textarea.field-input{resize:vertical;min-height:80px;line-height:1.5}
         <!-- Resumo do mês -->
         <div id="rec-resumo" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:20px"></div>
 
+        <!-- Grade de pagamentos (dias x horários) -->
+        <div style="margin-bottom:24px">
+          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:6px">
+            <div style="font-size:12px;font-family:var(--mono);color:var(--accent);letter-spacing:.1em;text-transform:uppercase">Quem já pagou</div>
+            <div id="rec-progresso" style="font-size:12px;font-family:var(--mono);color:var(--text2)"></div>
+          </div>
+          <div style="font-size:12px;color:var(--text3);margin-bottom:12px">Toque no nome para marcar como pago. Toque de novo para desfazer.</div>
+          <div id="rec-grade"></div>
+        </div>
+
+        <details style="margin-bottom:24px">
+        <summary style="cursor:pointer;font-size:12px;font-family:var(--mono);color:var(--text2);letter-spacing:.08em;text-transform:uppercase;padding:8px 0;margin-bottom:12px">Ver lista detalhada (valores, datas, CPF)</summary>
         <!-- Pagos no mês -->
         <div style="margin-bottom:24px">
           <div style="font-size:12px;font-family:var(--mono);color:var(--accent);letter-spacing:.1em;text-transform:uppercase;margin-bottom:12px;display:flex;align-items:center;gap:8px">
@@ -883,6 +895,7 @@ textarea.field-input{resize:vertical;min-height:80px;line-height:1.5}
           <div id="rec-vencidos-list"></div>
           <div id="rec-vencidos-empty" style="text-align:center;padding:24px;color:var(--text3);font-size:14px;display:none">Nenhum paciente com pagamento pendente.</div>
         </div>
+        </details>
 
         <!-- Outros Atendimentos -->
         <div style="background:var(--bg2);border:1px solid var(--border);border-radius:16px;padding:20px;margin-bottom:24px">
@@ -1763,7 +1776,7 @@ async function saveState(){
   // Cache local sempre (sem base64 grande)
   try{
     localStorage.setItem('biomovelab_v1',JSON.stringify({
-      pacientes:pacientes.map(p=>({...p,media:p.media.map(m=>({...m,data:m.data?m.data.substring(0,200)+'...':''}))})),
+      pacientes:pacientes.map(p=>({...p,media:(p.media||[]).map(m=>({...m,data:m.data?m.data.substring(0,200)+'...':''}))})),
       pagamentos,relatoriosCount,outrosAtendimentos
     }));
   }catch(e){}
@@ -1772,30 +1785,46 @@ async function saveState(){
   try{
     showSyncStatus('⏳ sincronizando…','warn');
     const ref = db.collection('dados').doc('principal');
-    // Remove dados binários (base64) completamente antes de salvar no Firestore
-    // para não exceder o limite de 1 MB por documento
-    const pacientesStrip = pacientes.map(p=>({
-      ...p,
-      media: (p.media||[]).map(m=>({
-        id: m.id, tipo: m.tipo, nome: m.nome, dataCriacao: m.dataCriacao
-        // 'data' (base64) é omitido propositalmente — fica só no localStorage
-      }))
-    }));
+
+    // Remove undefined recursivamente (Firestore não aceita undefined, só null)
+    function cleanUndef(obj){
+      if(Array.isArray(obj)) return obj.map(cleanUndef);
+      if(obj !== null && typeof obj === 'object'){
+        const out={};
+        for(const k of Object.keys(obj)){
+          if(obj[k]===undefined) continue; // omite campos undefined
+          out[k]=cleanUndef(obj[k]);
+        }
+        return out;
+      }
+      return obj;
+    }
+
+    // Remove base64 das mídias (muito grande para Firestore) e limpa undefined
+    const pacientesStrip = pacientes.map(p=>{
+      const {media:_m, ...rest} = p;
+      const mediaClean = (p.media||[]).map(m=>{const {data:_d,...meta}=m||{};return cleanUndef({...meta,semDados:true});});
+      return cleanUndef({...rest, media: mediaClean});
+    });
+
+    const pagamentosClean = pagamentos.map(cleanUndef);
+    const outrosClean = (outrosAtendimentos||[]).map(cleanUndef);
+
     // Verifica tamanho estimado antes de salvar
-    const payload = {pacientes: pacientesStrip, pagamentos, relatoriosCount, outrosAtendimentos, updatedAt: firebase.firestore.FieldValue.serverTimestamp()};
-    const payloadSize = JSON.stringify({pacientes: pacientesStrip, pagamentos, relatoriosCount, outrosAtendimentos}).length;
+    const payloadSize = JSON.stringify({pacientes: pacientesStrip, pagamentos: pagamentosClean, relatoriosCount, outrosAtendimentos: outrosClean}).length;
+
     if(payloadSize > 900000){
-      // Documento ainda grande: salva pacientes em chunks separados
+      // Documento grande: salva pacientes em chunks de 50
       const CHUNK = 50;
       const batch = db.batch();
-      batch.set(ref, {pagamentos, relatoriosCount, outrosAtendimentos, totalPacientes: pacientesStrip.length, updatedAt: firebase.firestore.FieldValue.serverTimestamp()});
+      batch.set(ref, {pagamentos: pagamentosClean, relatoriosCount, outrosAtendimentos: outrosClean, totalPacientes: pacientesStrip.length, updatedAt: firebase.firestore.FieldValue.serverTimestamp()});
       for(let i=0;i<pacientesStrip.length;i+=CHUNK){
         const chunkRef = db.collection('dados').doc(`pacientes_chunk_${Math.floor(i/CHUNK)}`);
         batch.set(chunkRef, {pacientes: pacientesStrip.slice(i,i+CHUNK)});
       }
       await batch.commit();
     } else {
-      await ref.set(payload);
+      await ref.set({pacientes: pacientesStrip, pagamentos: pagamentosClean, relatoriosCount, outrosAtendimentos: outrosClean, updatedAt: firebase.firestore.FieldValue.serverTimestamp()});
     }
     showSyncStatus('✓ sincronizado','ok');
   }catch(e){
@@ -1840,15 +1869,6 @@ async function loadState(){
       } else {
         pacientes = [];
       }
-      // Restaura dados de mídia (base64) do localStorage para os pacientes
-      try{
-        const saved=localStorage.getItem('biomovelab_v1');
-        if(saved){
-          const local=JSON.parse(saved);
-          const localMap=Object.fromEntries((local.pacientes||[]).map(p=>[p.id,p]));
-          pacientes=pacientes.map(p=>({...p, media: localMap[p.id]?.media||p.media||[]}));
-        }
-      }catch(e){}
       pagamentos = d.pagamentos||[];
       relatoriosCount = d.relatoriosCount||0;
       outrosAtendimentos = d.outrosAtendimentos||[];
@@ -2732,7 +2752,7 @@ function renderPatients(){
         </div>
       </div>
       <div class="td" style="display:flex;align-items:center;gap:6px" onclick="event.stopPropagation()">
-        <span class="paid-dot" style="background:${p.pago?'var(--green)':'var(--warn)'}"></span>
+        <span class="paid-dot" style="background:${recPago(p)?'var(--green)':'var(--warn)'}"></span>
         <button onclick="toggleAtivoStatus(${p.id})"
           title="${inativo?'Reativar paciente':'Desativar paciente'}"
           style="padding:3px 8px;border-radius:6px;border:1px solid ${inativo?'var(--warn)':'var(--border)'};
@@ -2769,7 +2789,7 @@ function openPatientDetail(id){
   if(!p)return;
   currentPatientId=id;
   document.getElementById('detail-nome').textContent=p.nome;
-  document.getElementById('detail-meta').textContent=(p.nasc?new Date(p.nasc+'T12:00').toLocaleDateString('pt-BR'):'s/d')+' · '+(p.queixa||'sem queixa')+(p.pago?' · ✓ Pago':' · ⚠ Pendente');
+  document.getElementById('detail-meta').textContent=(p.nasc?new Date(p.nasc+'T12:00').toLocaleDateString('pt-BR'):'s/d')+' · '+(p.queixa||'sem queixa')+(recPago(p)?' · ✓ Pago':' · ⚠ Pendente');
   document.getElementById('d-nome').value=p.nome;
   document.getElementById('d-nasc').value=p.nasc||'';
   document.getElementById('d-cpf').value=p.cpf||'';
@@ -2812,7 +2832,9 @@ function renderDetailMedia(p){
   if(!p.media||!p.media.length){grid.innerHTML='';return;}
   grid.innerHTML=p.media.map((m,i)=>`
     <div class="media-thumb" onclick="openGonio(${p.id},${i})">
-      ${m.type==='image'?`<img src="${m.data}" loading="lazy">`:`<video src="${m.data}" muted></video>`}
+      ${(!m.data||/(\.\.\.|\[truncado\])$/.test(m.data))
+        ?`<div style="display:flex;align-items:center;justify-content:center;height:100%;padding:6px;text-align:center;font-size:10px;color:var(--text3);line-height:1.3">${m.type==='image'?'Imagem':'Vídeo'} não guardada<br>(reenvie)</div>`
+        :(m.type==='image'?`<img src="${m.data}" loading="lazy">`:`<video src="${m.data}" muted></video>`)}
       <div class="media-thumb-badge">${m.type==='image'?'IMG':'VID'}</div>
       <button class="media-thumb-del" onclick="event.stopPropagation();deleteMedia(${p.id},${i})">×</button>
     </div>
@@ -3102,7 +3124,7 @@ function savePatientEdits(){
   p.audioText=document.getElementById('d-audio-text').value;
   saveState();renderPatients();showToast('Salvo!');
   document.getElementById('detail-nome').textContent=p.nome;
-  document.getElementById('detail-meta').textContent=(p.nasc?new Date(p.nasc+'T12:00').toLocaleDateString('pt-BR'):'s/d')+' · '+(p.queixa||'sem queixa')+(p.pago?' · ✓ Pago':' · ⚠ Pendente');
+  document.getElementById('detail-meta').textContent=(p.nasc?new Date(p.nasc+'T12:00').toLocaleDateString('pt-BR'):'s/d')+' · '+(p.queixa||'sem queixa')+(recPago(p)?' · ✓ Pago':' · ⚠ Pendente');
 }
 
 function deleteCurrentPatient(){
@@ -3122,6 +3144,7 @@ let outrosAtendimentos = [];
 function recIniciarMeses(){
   const sel=document.getElementById('rec-mes-sel');
   if(!sel)return;
+  const prevSel=sel.value;
   const now=new Date();
   const meses=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
   sel.innerHTML='';
@@ -3134,6 +3157,7 @@ function recIniciarMeses(){
     if(i===0)opt.selected=true;
     sel.appendChild(opt);
   }
+  if(prevSel && [...sel.options].some(o=>o.value===prevSel)) sel.value=prevSel;
 }
 
 function recGetMesSel(){
@@ -3149,6 +3173,8 @@ function renderPayments(){
   const anoN=parseInt(anoS), mesN=parseInt(mesS);
   const mesesNome=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
   const mesNome=mesesNome[mesN-1]+' '+anoN;
+
+  recRenderGrade(mesSel);
 
   // ── PAGAMENTOS RECEBIDOS do mês ──
   // Filtra pela mes string no formato "MM/AAAA" ou pelo mesSel
@@ -3171,7 +3197,7 @@ function renderPayments(){
     empty.style.display='none';
     list.innerHTML=[...pagsDoMes].reverse().map(pg=>`
       <div class="table-row" style="display:grid;grid-template-columns:2fr 1fr 1fr 1fr 80px;gap:0;align-items:center">
-        <div class="td name">${pg.nome}</div>
+        <div class="td name">${recEsc(pg.nome)}</div>
         <div class="td val" style="color:var(--green)">R$ ${Number(pg.valor).toLocaleString('pt-BR',{minimumFractionDigits:2})}</div>
         <div class="td">${pg.data||'—'}</div>
         <div class="td">${pg.mes||'—'}</div>
@@ -3183,22 +3209,22 @@ function renderPayments(){
   // ── VENCIDOS / PENDENTES ──
   const vencList=document.getElementById('rec-vencidos-list');
   const vencEmpty=document.getElementById('rec-vencidos-empty');
-  const pendentes=pacientes.filter(p=>!p.pago);
+  const pendentes=pacientes.filter(p=>p.ativo!==false && !recPagamentoDoMes(p,mesSel));
   if(!pendentes.length){vencList.innerHTML='';vencEmpty.style.display='block';}
   else{
     vencEmpty.style.display='none';
     vencList.innerHTML=pendentes.map(p=>`
       <div style="display:flex;align-items:center;justify-content:space-between;background:var(--bg2);border:1px solid rgba(212,144,42,0.25);border-radius:12px;padding:14px 16px;margin-bottom:8px">
         <div style="flex:1;min-width:0">
-          <div style="font-weight:600;font-size:14px;margin-bottom:4px">${p.nome}</div>
+          <div style="font-weight:600;font-size:14px;margin-bottom:4px">${recEsc(p.nome)}</div>
           <div style="font-size:12px;font-family:var(--mono);color:var(--text3);display:flex;gap:12px;flex-wrap:wrap">
-            <span style="color:var(--warn)">CPF: ${p.cpf||'não cadastrado'}</span>
+            <span style="color:var(--warn)">CPF: ${recEsc(p.cpf||'não cadastrado')}</span>
             ${p.venc?`<span>Venc: dia ${p.venc}</span>`:''}
             <span>R$ ${(p.valor||160).toLocaleString('pt-BR',{minimumFractionDigits:2})}/mês</span>
           </div>
         </div>
         <div style="display:flex;gap:8px;flex-shrink:0">
-          <button class="btn btn-sm" onclick="recMarcarPago(${p.id})" style="background:var(--green);color:#000;font-size:12px;font-weight:600">✓ Pago</button>
+          <button class="btn btn-sm" onclick="recTogglePago(${p.id})" style="background:var(--green);color:#000;font-size:12px;font-weight:600">✓ Pago</button>
           <button class="btn btn-sm" onclick="openPatientDetail(${p.id})" style="background:var(--bg3);color:var(--text2);font-size:11px">Ver ficha</button>
         </div>
       </div>
@@ -3215,8 +3241,8 @@ function renderPayments(){
     outrosList.innerHTML=outrosMes.map(o=>`
       <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border)">
         <div>
-          <div style="font-size:14px;font-weight:500">${o.desc}</div>
-          <div style="font-size:11px;color:var(--text3);font-family:var(--mono);margin-top:3px">${o.nome?o.nome+' · ':''}${o.data||''} · ${o.forma||'PIX'}${o.obs?' · '+o.obs:''}</div>
+          <div style="font-size:14px;font-weight:500">${recEsc(o.desc)}</div>
+          <div style="font-size:11px;color:var(--text3);font-family:var(--mono);margin-top:3px">${o.nome?recEsc(o.nome)+' · ':''}${recEsc(o.data||'')} · ${recEsc(o.forma||'PIX')}${o.obs?' · '+recEsc(o.obs):''}</div>
         </div>
         <div style="display:flex;align-items:center;gap:10px">
           <span style="color:var(--green);font-weight:600;font-size:14px">R$ ${Number(o.valor).toLocaleString('pt-BR',{minimumFractionDigits:2})}</span>
@@ -3250,26 +3276,141 @@ function renderPayments(){
     <div style="background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:16px 20px">
       <div style="font-size:11px;color:var(--text3);font-family:var(--mono);letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px">Pendentes</div>
       <div style="font-size:22px;font-weight:600;color:var(--warn)">${pendentes.length}</div>
-      <div style="font-size:11px;color:var(--text3);margin-top:4px">paciente(s)</div>
+      <div style="font-size:11px;color:var(--text3);margin-top:4px">de ${pacientes.filter(p=>p.ativo!==false).length} ativo(s)</div>
     </div>
   `;
 }
 
-function recMarcarPago(pacId){
+// ── GRADE DE PAGAMENTOS (dias x horários) ──
+function recEsc(t){return String(t==null?'':t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+// Normaliza "MM/AAAA" ou "AAAA-MM" para "AAAA-MM"
+function recMesKey(m){
+  if(!m)return '';
+  if(/^\d{4}-\d{2}$/.test(m))return m;
+  const pt=String(m).split('/');
+  if(pt.length===2)return pt[1]+'-'+pt[0].padStart(2,'0');
+  return '';
+}
+function recMesAtual(){
+  const d=new Date();
+  return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');
+}
+// Pagamento de mensalidade do paciente no mês (AAAA-MM), ou null
+function recPgDoPaciente(pg,p,mesSel){
+  return recMesKey(pg.mes)===mesSel && (
+    pg.pacId===p.id ||
+    ((pg.pacId==null) && pg.nome && p.nome && pg.nome.toLowerCase()===p.nome.toLowerCase())
+  );
+}
+function recPagamentoDoMes(p,mesSel){
+  return pagamentos.find(pg=>recPgDoPaciente(pg,p,mesSel))||null;
+}
+// Pago no mês atual (usado nos indicadores de outras telas)
+function recPago(p){return !!recPagamentoDoMes(p,recMesAtual());}
+
+function recRotulos(lista){
+  // Primeiro nome; se repetir, acrescenta inicial; se ainda repetir, dois nomes.
+  const partes=p=>(p.nome||'').trim().split(/\s+/).filter(Boolean);
+  const cont=(fn)=>{const c={};lista.forEach(p=>{const k=fn(p).toLowerCase();c[k]=(c[k]||0)+1;});return c;};
+  const n1=p=>partes(p)[0]||'?';
+  const n2=p=>{const a=partes(p);return a[1]?n1(p)+' '+a[1][0].toUpperCase()+'.':n1(p);};
+  const n3=p=>partes(p).slice(0,2).join(' ')||'?';
+  const c1=cont(n1), c2=cont(n2);
+  const out={};
+  lista.forEach(p=>{
+    const k1=n1(p).toLowerCase();
+    if(c1[k1]===1)out[p.id]=n1(p);
+    else if(c2[n2(p).toLowerCase()]===1)out[p.id]=n2(p);
+    else out[p.id]=n3(p);
+  });
+  return out;
+}
+
+function recChip(p,rotulo,mesSel){
+  const pago=!!recPagamentoDoMes(p,mesSel);
+  const st=pago
+    ?'background:rgba(109,175,122,.22);border:1px solid var(--green);color:var(--text);font-weight:700'
+    :'background:transparent;border:1px dashed var(--border2);color:var(--text2);font-weight:500';
+  return `<button type="button" onclick="recTogglePago(${p.id})" title="${recEsc(p.nome)}"
+    style="${st};width:100%;display:flex;align-items:center;gap:6px;padding:8px 10px;border-radius:9px;cursor:pointer;font-size:13px;text-align:left;margin-bottom:5px;min-height:38px;font-family:inherit">
+    <span style="width:14px;flex-shrink:0;color:var(--green);font-weight:700">${pago?'✓':''}</span>
+    <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${recEsc(rotulo)}</span>
+  </button>`;
+}
+
+function recRenderGrade(mesSel){
+  const el=document.getElementById('rec-grade');
+  if(!el)return;
+  const DIAS=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
+  const ativos=pacientes.filter(p=>p.ativo!==false);
+  const rot=recRotulos(ativos);
+  const naGrade=p=>p.horario&&(p.diasSemana||[]).length>0;
+  const comGrade=ativos.filter(naGrade);
+  const semGrade=ativos.filter(p=>!naGrade(p));
+
+  const pagos=ativos.filter(p=>recPagamentoDoMes(p,mesSel)).length;
+  const prog=document.getElementById('rec-progresso');
+  if(prog)prog.innerHTML=`<span style="color:var(--green);font-weight:700">${pagos}</span> de ${ativos.length} pagaram`;
+
+  let html='';
+  const horarios=[...new Set(comGrade.map(p=>p.horario))].sort();
+  if(horarios.length){
+    const dias=[1,2,3,4,5,6,0].filter(d=>comGrade.some(p=>p.diasSemana.includes(d)));
+    const hdr='background:var(--bg3);padding:10px 12px;font-size:10px;font-family:var(--mono);letter-spacing:.1em;text-transform:uppercase;border-bottom:1px solid var(--border)';
+    html+=`<div style="overflow-x:auto"><div style="display:grid;grid-template-columns:64px ${dias.map(()=>'minmax(118px,1fr)').join(' ')};min-width:${64+dias.length*118}px;border-radius:12px;overflow:hidden;border:1px solid var(--border)">
+      <div style="${hdr};color:var(--text3)">Hora</div>
+      ${dias.map(d=>`<div style="${hdr};color:var(--accent);text-align:center">${DIAS[d]}</div>`).join('')}`;
+    horarios.forEach((h,hi)=>{
+      const bg=hi%2===0?'var(--bg2)':'var(--bg3)';
+      html+=`<div style="background:${bg};padding:10px 12px;font-family:var(--mono);font-size:13px;color:var(--accent);border-bottom:1px solid var(--border);display:flex;align-items:flex-start">${recEsc(h)}</div>`;
+      dias.forEach(d=>{
+        const pacs=comGrade.filter(p=>p.horario===h&&p.diasSemana.includes(d)).sort((a,b)=>rot[a.id].localeCompare(rot[b.id],'pt-BR'));
+        html+=`<div style="background:${bg};padding:8px;border-bottom:1px solid var(--border);border-left:1px solid var(--border)">${
+          pacs.length?pacs.map(p=>recChip(p,rot[p.id],mesSel)).join(''):'<span style="color:var(--text3);font-size:11px">—</span>'
+        }</div>`;
+      });
+    });
+    html+='</div></div>';
+  }else{
+    html+=`<div style="text-align:center;padding:32px 24px;color:var(--text3);font-size:13px;background:var(--bg2);border:1px solid var(--border);border-radius:12px">Nenhum horário cadastrado. Preencha dias e horários na aba Pacientes.</div>`;
+  }
+
+  if(semGrade.length){
+    const ord=[...semGrade].sort((a,b)=>(a.nome||'').localeCompare(b.nome||'','pt-BR'));
+    html+=`<div style="margin-top:16px">
+      <div style="font-size:11px;font-family:var(--mono);color:var(--text3);letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px">Sem dia/horário na grade (${ord.length})</div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:0 8px">${ord.map(p=>recChip(p,p.nome,mesSel)).join('')}</div>
+    </div>`;
+  }
+  el.innerHTML=html;
+}
+
+// Toque no nome: marca como pago no mês selecionado; toque de novo desfaz.
+function recTogglePago(pacId){
   const p=pacientes.find(x=>x.id===pacId);
   if(!p)return;
-  if(!confirm(`Confirmar pagamento de ${p.nome}?\nValor: R$ ${(p.valor||160).toLocaleString('pt-BR',{minimumFractionDigits:2})}`))return;
-  p.pago=true;
-  const now=new Date();
-  const mes=String(now.getMonth()+1).padStart(2,'0')+'/'+now.getFullYear();
-  pagamentos.push({
-    id:Date.now(),pacId:p.id,nome:p.nome,
-    valor:p.valor||160,
-    mes,data:now.toLocaleDateString('pt-BR'),recibo:'Sim'
-  });
+  const mesSel=recGetMesSel()||recMesAtual();
+  const [a,m]=mesSel.split('-');
+  const existente=recPagamentoDoMes(p,mesSel);
+  if(existente){
+    if(!confirm(`Desfazer o pagamento de ${p.nome} em ${m}/${a}?`))return;
+    pagamentos=pagamentos.filter(x=>!recPgDoPaciente(x,p,mesSel)); // remove também lançamentos duplicados do mesmo mês
+    showToast(`${p.nome}: pagamento desfeito`);
+  }else{
+    const hoje=new Date();
+    pagamentos.push({
+      id:Date.now(),pacId:p.id,nome:p.nome,
+      valor:p.valor||160,
+      mes:m+'/'+a,
+      data:mesSel===recMesAtual()?hoje.toLocaleDateString('pt-BR'):'',
+      recibo:'Sim'
+    });
+    showToast(`✓ ${p.nome} pago`);
+  }
+  p.pago=recPago(p);
   saveState();renderPayments();renderDashboard();
-  showToast(`✓ ${p.nome} marcado como pago`);
 }
+function recMarcarPago(pacId){recTogglePago(pacId);}
 
 // ── OUTROS ATENDIMENTOS ──
 function recAbrirOutros(id){
@@ -3339,7 +3480,8 @@ async function recLerPix(input){
     try{
       const base64=e.target.result.split(',')[1];
       const mime=file.type||'image/jpeg';
-      const url='https://biomovelab-proxy.dryurikopke.workers.dev';
+      const _pp=getApiKey()?anthropicFetchParams(getApiKey()):{url:'https://biomovelab-proxy.dryurikopke.workers.dev',headers:{'Content-Type':'application/json','x-api-key':'via-proxy'}};
+      const url=_pp.url;
       const payload={
         model:'claude-opus-4-5',max_tokens:600,
         messages:[{role:'user',content:[
@@ -3347,9 +3489,9 @@ async function recLerPix(input){
           {type:'text',text:'Analise este comprovante de PIX ou transferência bancária. Extraia APENAS: nome do pagador (remetente), valor transferido em reais, data da transação. Responda SOMENTE em JSON com as chaves: nome, valor (número sem R$), data (DD/MM/AAAA). Se não conseguir identificar algum campo, deixe como string vazia.'}
         ]}]
       };
-      const resp=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json','x-api-key':'via-proxy'},body:JSON.stringify(payload)});
+      const resp=await fetch(url,{method:'POST',headers:_pp.headers,body:JSON.stringify(payload)});
       const json=await resp.json();
-      if(json.error)throw new Error(json.error.message||'Erro da API');
+      if(json.error||!resp.ok)throw new Error(json.error?.message||json.message||('API '+resp.status));
       const text=json.content?.[0]?.text||'';
       const match=text.match(/\{[\s\S]*?\}/);
       if(!match)throw new Error('IA não identificou os dados');
@@ -3425,8 +3567,8 @@ async function recGerarPDF(){
     const pac=pacientes.find(p=>p.id===pg.pacId||(p.nome&&p.nome.toLowerCase()===pg.nome.toLowerCase()));
     const cpf=pac?.cpf||pg.cpf||'—';
     return `<tr style="${i%2?'background:#111':''}">
-      <td style="padding:8px 10px">${pg.nome}</td>
-      <td style="padding:8px 10px;font-family:monospace;font-size:12px;color:#C5A050">${cpf}</td>
+      <td style="padding:8px 10px">${recEsc(pg.nome)}</td>
+      <td style="padding:8px 10px;font-family:monospace;font-size:12px;color:#C5A050">${recEsc(cpf)}</td>
       <td style="padding:8px 10px">${pg.data||'—'}</td>
       <td style="padding:8px 10px">Mensalidade</td>
       <td style="padding:8px 10px;text-align:right;color:#6DAF7A;font-weight:600">R$ ${Number(pg.valor).toLocaleString('pt-BR',{minimumFractionDigits:2})}</td>
@@ -3436,7 +3578,7 @@ async function recGerarPDF(){
     <tr style="${(pagsDoMes.length+i)%2?'background:#111':''}">
       <td style="padding:8px 10px">${o.nome||'—'}</td>
       <td style="padding:8px 10px">${o.data||'—'}</td>
-      <td style="padding:8px 10px">${o.desc}</td>
+      <td style="padding:8px 10px">${recEsc(o.desc)}</td>
       <td style="padding:8px 10px;text-align:right;color:#E8C97A;font-weight:600">R$ ${Number(o.valor).toLocaleString('pt-BR',{minimumFractionDigits:2})}</td>
     </tr>`).join('');
 
@@ -3699,16 +3841,21 @@ OBSERVAÇÕES CLÍNICAS:
       body:JSON.stringify({model:'claude-opus-4-5',max_tokens:2000,messages})
     });
     const d=await resp.json();
-    const txt=d.content?.[0]?.text||'Erro na análise';
+    if(!resp.ok||d.error){
+      const msg=d.error?.message||d.message||('HTTP '+resp.status);
+      throw new Error(`API ${resp.status}: ${msg}`);
+    }
+    const txt=d.content?.[0]?.text;
+    if(!txt)throw new Error('Resposta vazia da API');
     bar.style.width='100%';
     document.getElementById('ai-result-text').textContent=txt;
     document.getElementById('ai-step-status').textContent='✓ Análise concluída. Campos preenchidos automaticamente.';
 
     // Extract and fill fields
-    const analysisMatch=txt.match(/ANÁLISE CLÍNICA:\s*\n([\s\S]+?)(?=\n[A-Z\s]+:|$)/);
-    const diagMatch=txt.match(/HIPÓTESE DIAGNÓSTICA:\s*\n([\s\S]+?)(?=\n[A-Z\s]+:|$)/);
-    const planoMatch=txt.match(/PLANO DE TRATAMENTO:\s*\n([\s\S]+?)(?=\n[A-Z\s]+:|$)/);
-    const obsMatch=txt.match(/OBSERVAÇÕES CLÍNICAS:\s*\n([\s\S]+?)(?=\n[A-Z\s]+:|$)/);
+    const analysisMatch=txt.match(/ANÁLISE CLÍNICA:\s*\n([\s\S]+?)(?=\n\s*[A-ZÀ-ÖØ-Þ][A-ZÀ-ÖØ-Þ ]+:\s*\n|$)/);
+    const diagMatch=txt.match(/HIPÓTESE DIAGNÓSTICA:\s*\n([\s\S]+?)(?=\n\s*[A-ZÀ-ÖØ-Þ][A-ZÀ-ÖØ-Þ ]+:\s*\n|$)/);
+    const planoMatch=txt.match(/PLANO DE TRATAMENTO:\s*\n([\s\S]+?)(?=\n\s*[A-ZÀ-ÖØ-Þ][A-ZÀ-ÖØ-Þ ]+:\s*\n|$)/);
+    const obsMatch=txt.match(/OBSERVAÇÕES CLÍNICAS:\s*\n([\s\S]+?)(?=\n\s*[A-ZÀ-ÖØ-Þ][A-ZÀ-ÖØ-Þ ]+:\s*\n|$)/);
 
     if(diagMatch)document.getElementById('nw-diagnostico').value=diagMatch[1].trim();
     if(planoMatch)document.getElementById('nw-plano').value=planoMatch[1].trim();
@@ -3966,7 +4113,12 @@ Retorne EXATAMENTE este JSON (sem texto antes ou depois):
       })
     });
     const d=await resp.json();
+    if(!resp.ok||d.error){
+      const msg=d.error?.message||d.message||('HTTP '+resp.status);
+      throw new Error(`API ${resp.status}: ${msg}`);
+    }
     const raw=d.content?.[0]?.text||'';
+    if(!raw)throw new Error('Resposta vazia da API. Verifique a chave API e o Worker URL no Dashboard.');
     bar.style.width='100%';
 
     // Parse JSON response
@@ -4167,7 +4319,7 @@ function renderSchedule(){
               background:${p.relatorio||p.diagnostico?'rgba(0,229,204,.08)':'rgba(255,170,0,.07)'};
               border:1px solid ${p.relatorio||p.diagnostico?'rgba(0,229,204,.2)':'rgba(255,170,0,.2)'};
               display:flex;align-items:center;gap:5px">
-              <div style="width:6px;height:6px;border-radius:50%;background:${p.pago?'var(--green)':'var(--warn)'};flex-shrink:0"></div>
+              <div style="width:6px;height:6px;border-radius:50%;background:${recPago(p)?'var(--green)':'var(--warn)'};flex-shrink:0"></div>
               <span style="font-size:11px;color:var(--text);font-weight:500;line-height:1.3">${p.nome.split(' ').slice(0,2).join(' ')}</span>
               ${p.relatorio||p.diagnostico?'<span style="font-size:9px;color:var(--accent);margin-left:auto">✓ ficha</span>':'<span style="font-size:9px;color:var(--warn);margin-left:auto">sem ficha</span>'}
             </div>`).join('')
@@ -4314,7 +4466,7 @@ function exportCSV(){
     p.nome||'', p.nasc?new Date(p.nasc+'T12:00').toLocaleDateString('pt-BR'):(p.nascimento||''), p.cpf||'', p.telefone||'', p.email||'',
     p.cep||'', p.endereco||'', p.bairro||'', p.cidade||'', p.uf||'',
     p.queixa||'', p.diagnostico||'', p.plano||'',
-    p.valor||'', p.venc||'', p.pago?'Sim':'Não',
+    p.valor||'', p.venc||'', recPago(p)?'Sim':'Não',
     (p.observations||'').replace(/\n/g,' '),
     (p.relatorio||'').replace(/\n/g,' ')
   ].map(v=>`"${String(v).replace(/"/g,'""')}"`));
@@ -4341,7 +4493,7 @@ function exportPDF(){
       </td>
       <td style="padding:8px 10px;border-bottom:1px solid #e0e0e0;text-align:right;vertical-align:top;font-size:12px">
         R$ ${(p.valor||0).toFixed(2)}<br>
-        <span style="font-size:10px;color:${p.pago?'#00a066':'#cc3300'}">${p.pago?'✓ Pago':'✗ Pendente'}</span>
+        <span style="font-size:10px;color:${recPago(p)?'#00a066':'#cc3300'}">${recPago(p)?'✓ Pago':'✗ Pendente'}</span>
       </td>
     </tr>
   `).join('');
